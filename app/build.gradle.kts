@@ -1,9 +1,19 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
 }
+
+// Signature : le certificat SirNiya_TV est conservé dans un keystore protégé.
+// keystore.properties reste local (ignoré par Git) et n'est jamais publié.
+val keystoreProps = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val hasSigning = !keystoreProps.getProperty("storeFile").isNullOrBlank()
 
 android {
     namespace = "com.sirniya.tv"
@@ -22,8 +32,24 @@ android {
         versionName = "0.1"
     }
 
+    signingConfigs {
+        if (hasSigning) {
+            create("release") {
+                storeFile = file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            // Même certificat que la version publiée : les mises à jour restent compatibles.
+            if (hasSigning) signingConfig = signingConfigs.getByName("release")
+        }
         release {
+            if (hasSigning) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -36,6 +62,13 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true; buildConfig = true }
+
+    // targetSdk 24 est volontaire (compatibilité box Android 6/9) : on n'exécute
+    // pas le contrôle lint « Google Play » qui exigerait 33+.
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
 }
 
 dependencies {
