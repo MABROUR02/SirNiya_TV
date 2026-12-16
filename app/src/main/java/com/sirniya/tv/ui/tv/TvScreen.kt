@@ -51,8 +51,8 @@ import com.sirniya.tv.ui.components.requestTvFocus
 import com.sirniya.tv.ui.components.tvFocusBorder
 import com.sirniya.tv.ui.i18n.t
 import com.sirniya.tv.ui.i18n.tf
-import com.sirniya.tv.ui.theme.AccentBlue
-import com.sirniya.tv.ui.theme.FocusPink
+import com.sirniya.tv.ui.theme.AccentOrange
+import com.sirniya.tv.ui.theme.FocusOrange
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
 
@@ -144,7 +144,7 @@ fun TvScreen(
             }
         }
 
-        Box(Modifier.width(1.dp).fillMaxHeight().background(Color(0xFF223252)))
+        Box(Modifier.width(1.dp).fillMaxHeight().background(Color(0xFF2A241E)))
 
         Column(Modifier.weight(1f).fillMaxHeight()) {
             Row(
@@ -191,7 +191,7 @@ fun TvScreen(
                                 } ?: Spacer(Modifier.weight(1f))
                                 Text(
                                     "★",
-                                    color = AccentBlue,
+                                    color = AccentOrange,
                                     fontSize = 16.sp,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(6.dp))
@@ -231,12 +231,12 @@ private fun BouquetRow(
             .clip(shape)
             .background(
                 when {
-                    focused -> FocusPink.copy(alpha = 0.32f)
-                    selected -> AccentBlue.copy(alpha = 0.10f)
+                    focused -> FocusOrange.copy(alpha = 0.32f)
+                    selected -> AccentOrange.copy(alpha = 0.10f)
                     else -> Color.Transparent
                 },
             )
-            .border(if (focused) 2.dp else 0.dp, FocusPink, shape)
+            .border(if (focused) 2.dp else 0.dp, FocusOrange, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 9.dp),
@@ -245,8 +245,8 @@ private fun BouquetRow(
         Text(
             name,
             color = when {
-                focused -> FocusPink
-                selected -> AccentBlue
+                focused -> FocusOrange
+                selected -> AccentOrange
                 else -> Color.White
             },
             fontSize = 13.sp,
@@ -255,6 +255,6 @@ private fun BouquetRow(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        Text(count.toString(), color = if (focused) FocusPink else TextSoft, fontSize = 11.sp)
+        Text(count.toString(), color = if (focused) FocusOrange else TextSoft, fontSize = 11.sp)
     }
 }

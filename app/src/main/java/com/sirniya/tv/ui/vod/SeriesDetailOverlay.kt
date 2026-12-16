@@ -53,9 +53,9 @@ import com.sirniya.tv.domain.model.SeriesItem
 import com.sirniya.tv.ui.components.tvFocusBorder
 import com.sirniya.tv.ui.i18n.t
 import com.sirniya.tv.ui.i18n.tf
-import com.sirniya.tv.ui.theme.AccentBlue
+import com.sirniya.tv.ui.theme.AccentOrange
 import com.sirniya.tv.ui.theme.LiveRed
-import com.sirniya.tv.ui.theme.NightBlue
+import com.sirniya.tv.ui.theme.NightBlack
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
 
@@ -90,7 +90,7 @@ fun SeriesDetailOverlay(
     }
     val firstEpisode = episodes.minWithOrNull(compareBy({ it.season }, { it.number }))
 
-    Box(modifier.fillMaxSize().background(NightBlue)) {
+    Box(modifier.fillMaxSize().background(NightBlack)) {
         // Image d'ambiance (backdrop) ou affiche en fond très sombre.
         val backdrop = series.backdropUrl ?: series.posterUrl
         if (backdrop != null) {
@@ -104,14 +104,14 @@ fun SeriesDetailOverlay(
         Box(
             Modifier.fillMaxSize().background(
                 Brush.horizontalGradient(
-                    listOf(Color(0xF5070B14), Color(0xE6070B14), Color(0x99070B14), Color(0x44070B14)),
+                    listOf(Color(0xF5100D0A), Color(0xE6100D0A), Color(0x99100D0A), Color(0x44100D0A)),
                 ),
             ),
         )
         Box(
             Modifier.fillMaxSize().background(
                 Brush.verticalGradient(
-                    listOf(Color(0xD9070B14), Color(0x33070B14), Color(0xF2070B14)),
+                    listOf(Color(0xD9100D0A), Color(0x33100D0A), Color(0xF2100D0A)),
                 ),
             ),
         )
@@ -152,7 +152,7 @@ fun SeriesDetailOverlay(
                         .width(182.dp)
                         .aspectRatio(2f / 3f)
                         .clip(posterShape)
-                        .background(Brush.linearGradient(listOf(Color(0xFF213A63), Color(0xFF0C1424))))
+                        .background(Brush.linearGradient(listOf(Color(0xFF3A2C1F), Color(0xFF14110D))))
                         .border(1.dp, Color(0x33FFFFFF), posterShape),
                 ) {
                     if (series.posterUrl != null) {
@@ -166,7 +166,7 @@ fun SeriesDetailOverlay(
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                             Text(
                                 series.title.take(2).uppercase(),
-                                color = AccentBlue,
+                                color = AccentOrange,
                                 fontSize = 44.sp,
                                 fontWeight = FontWeight.Black,
                             )
@@ -179,7 +179,7 @@ fun SeriesDetailOverlay(
                 Column(Modifier.weight(1f)) {
                     Text(
                         t("SÉRIE"),
-                        color = AccentBlue,
+                        color = AccentOrange,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.ExtraBold,
                         letterSpacing = 2.sp,
@@ -207,7 +207,7 @@ fun SeriesDetailOverlay(
                     if (meta.isNotEmpty()) {
                         Text(
                             meta.joinToString("   ·   "),
-                            color = Color(0xFFD7DEEA),
+                            color = Color(0xFFEAE2D8),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
@@ -219,7 +219,7 @@ fun SeriesDetailOverlay(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(15.dp),
-                                color = AccentBlue,
+                                color = AccentOrange,
                                 strokeWidth = 2.dp,
                             )
                             Spacer(Modifier.width(10.dp))
@@ -229,7 +229,7 @@ fun SeriesDetailOverlay(
                         Text(
                             series.plot?.takeIf { it.isNotBlank() }
                                 ?: t("Résumé indisponible pour cette série."),
-                            color = Color(0xFFE6EBF5),
+                            color = Color(0xFFF2EBE2),
                             fontSize = 14.sp,
                             lineHeight = 20.sp,
                             maxLines = 4,
@@ -319,7 +319,7 @@ fun SeriesDetailOverlay(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(18.dp),
-                            color = AccentBlue,
+                            color = AccentOrange,
                             strokeWidth = 2.dp,
                         )
                         Spacer(Modifier.width(12.dp))
@@ -350,7 +350,7 @@ fun SeriesDetailOverlay(
                                     fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(18.dp))
-                                        .background(if (active) AccentBlue else Surface1)
+                                        .background(if (active) AccentOrange else Surface1)
                                         .tvFocusBorder(shape = RoundedCornerShape(18.dp))
                                         .clickable { selectedSeason = season }
                                         .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -396,7 +396,7 @@ private fun EpisodeRow(
                 .width(104.dp)
                 .height(60.dp)
                 .clip(RoundedCornerShape(7.dp))
-                .background(Brush.linearGradient(listOf(Color(0xFF223A5E), Color(0xFF0D1728)))),
+                .background(Brush.linearGradient(listOf(Color(0xFF3A2C1F), Color(0xFF171310)))),
             contentAlignment = Alignment.Center,
         ) {
             if (episode.imageUrl != null) {
@@ -409,7 +409,7 @@ private fun EpisodeRow(
             } else {
                 Text(
                     "S%02d E%02d".format(episode.season, episode.number),
-                    color = AccentBlue,
+                    color = AccentOrange,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -422,7 +422,7 @@ private fun EpisodeRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     "S%02d E%02d".format(episode.season, episode.number),
-                    color = AccentBlue,
+                    color = AccentOrange,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -453,13 +453,13 @@ private fun EpisodeRow(
 
         Column(horizontalAlignment = Alignment.End) {
             episode.duration?.let {
-                Text(it, color = Color(0xFFD7DEEA), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Text(it, color = Color(0xFFEAE2D8), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             }
             episode.airDate?.let {
                 Text(it, color = TextSoft, fontSize = 11.sp)
             }
             episode.rating?.let {
-                Text("★ %.1f".format(it), color = AccentBlue, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text("★ %.1f".format(it), color = AccentOrange, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
         }
 

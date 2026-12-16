@@ -75,9 +75,9 @@ import com.sirniya.tv.ui.i18n.t
 import com.sirniya.tv.ui.settings.SettingsScreen
 import com.sirniya.tv.ui.settings.AboutOverlay
 import com.sirniya.tv.ui.sports.SportsScreen
-import com.sirniya.tv.ui.theme.AccentBlue
-import com.sirniya.tv.ui.theme.FocusPink
-import com.sirniya.tv.ui.theme.NightBlue
+import com.sirniya.tv.ui.theme.AccentOrange
+import com.sirniya.tv.ui.theme.FocusOrange
+import com.sirniya.tv.ui.theme.NightBlack
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
 import com.sirniya.tv.ui.tv.TvScreen
@@ -221,7 +221,7 @@ fun MainShell(
 
     Box(Modifier.fillMaxSize()) {
         if (compact) {
-            Column(Modifier.fillMaxSize().background(NightBlue).statusBarsPadding()) {
+            Column(Modifier.fillMaxSize().background(NightBlack).statusBarsPadding()) {
                 Box(Modifier.weight(1f).fillMaxWidth()) { content() }
                 NavigationBar(
                     containerColor = Surface1,
@@ -241,7 +241,7 @@ fun MainShell(
             Row(
                 Modifier
                     .fillMaxSize()
-                    .background(NightBlue)
+                    .background(NightBlack)
                     .statusBarsPadding()
                     .navigationBarsPadding(),
             ) {
@@ -344,12 +344,12 @@ private fun NavigationRailMenu(
         Modifier
             .width(224.dp)
             .fillMaxHeight()
-            .background(Color(0xFF0C1424))
+            .background(Color(0xFF14110D))
             .padding(horizontal = 12.dp, vertical = 18.dp),
     ) {
         Text(
             "SirNiya_TV",
-            color = AccentBlue,
+            color = AccentOrange,
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 8.dp, bottom = 18.dp),
@@ -418,8 +418,8 @@ private fun RailItem(
     var focused by remember { mutableStateOf(false) }
     val active = selected || focused
     val tint = when {
-        focused -> FocusPink
-        selected -> AccentBlue
+        focused -> FocusOrange
+        selected -> AccentOrange
         else -> TextSoft
     }
     Row(
@@ -429,14 +429,14 @@ private fun RailItem(
             .clip(RoundedCornerShape(10.dp))
             .background(
                 when {
-                    focused -> FocusPink.copy(alpha = 0.30f)
-                    selected -> AccentBlue.copy(alpha = 0.16f)
+                    focused -> FocusOrange.copy(alpha = 0.30f)
+                    selected -> AccentOrange.copy(alpha = 0.16f)
                     else -> Color.Transparent
                 },
             )
             .border(
                 width = if (focused) 2.dp else 0.dp,
-                color = FocusPink,
+                color = FocusOrange,
                 shape = RoundedCornerShape(10.dp),
             )
             .onFocusChanged { focused = it.isFocused }
@@ -449,8 +449,8 @@ private fun RailItem(
         Text(
             dest.label(),
             color = when {
-                focused -> FocusPink
-                selected -> AccentBlue
+                focused -> FocusOrange
+                selected -> AccentOrange
                 else -> Color.White
             },
             fontSize = 14.sp,

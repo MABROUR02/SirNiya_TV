@@ -41,9 +41,9 @@ import com.sirniya.tv.domain.model.HeroContent
 import com.sirniya.tv.domain.model.SportEvent
 import com.sirniya.tv.domain.model.splitMatchName
 import com.sirniya.tv.ui.i18n.t
-import com.sirniya.tv.ui.theme.AccentBlue
+import com.sirniya.tv.ui.theme.AccentOrange
 import com.sirniya.tv.ui.theme.LiveRed
-import com.sirniya.tv.ui.theme.NightBlue
+import com.sirniya.tv.ui.theme.NightBlack
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
 import java.text.SimpleDateFormat
@@ -90,14 +90,14 @@ fun MatchHero(hero: HeroContent, onPlay: () -> Unit, modifier: Modifier = Modifi
         } else {
             Box(
                 Modifier.fillMaxSize().background(
-                    Brush.linearGradient(listOf(Color(0xFF1C3157), Color(0xFF0C1424)))
+                    Brush.linearGradient(listOf(Color(0xFF33261A), Color(0xFF14110D)))
                 )
             )
         }
         Box(
             Modifier.fillMaxSize().background(
                 Brush.horizontalGradient(
-                    listOf(NightBlue, NightBlue.copy(alpha = 0.90f), NightBlue.copy(alpha = 0.25f), Color.Transparent)
+                    listOf(NightBlack, NightBlack.copy(alpha = 0.90f), NightBlack.copy(alpha = 0.25f), Color.Transparent)
                 )
             )
         )
@@ -197,7 +197,7 @@ fun MatchPosterCard(event: SportEvent, onPlay: () -> Unit, modifier: Modifier = 
         }
         Column(Modifier.padding(12.dp)) {
             event.league?.let {
-                Text(it, color = AccentBlue, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text(it, color = AccentOrange, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
             Text(
                 if (event.away != null) "${event.home} vs ${event.away}" else event.home,
@@ -221,7 +221,7 @@ private fun TeamCrest(name: String, crestSize: Dp, font: TextUnit) {
             Modifier
                 .size(crestSize)
                 .clip(CircleShape)
-                .background(Brush.radialGradient(listOf(AccentBlue, Color(0xFF12325C)))),
+                .background(Brush.radialGradient(listOf(AccentOrange, Color(0xFF3A2600)))),
             contentAlignment = Alignment.Center,
         ) {
             Text(teamInitials(name), color = Color.Black, fontSize = font, fontWeight = FontWeight.Bold)
@@ -245,7 +245,7 @@ private fun TeamCrestSmall(name: String) {
         Modifier
             .size(46.dp)
             .clip(CircleShape)
-            .background(Brush.radialGradient(listOf(AccentBlue, Color(0xFF12325C)))),
+            .background(Brush.radialGradient(listOf(AccentOrange, Color(0xFF3A2600)))),
         contentAlignment = Alignment.Center,
     ) {
         Text(teamInitials(name), color = Color.Black, fontSize = 15.sp, fontWeight = FontWeight.Bold)

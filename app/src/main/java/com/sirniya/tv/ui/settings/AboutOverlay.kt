@@ -49,7 +49,7 @@ import androidx.compose.ui.unit.sp
 import com.sirniya.tv.BuildConfig
 import com.sirniya.tv.ui.components.tvFocusBorder
 import com.sirniya.tv.ui.i18n.t
-import com.sirniya.tv.ui.theme.AccentBlue
+import com.sirniya.tv.ui.theme.AccentOrange
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
 
@@ -86,7 +86,7 @@ fun AboutOverlay(
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    listOf(Color(0xFF0A0F1C), Color(0xFF0B1424), Color(0xFF0A1019)),
+                    listOf(Color(0xFF0A0806), Color(0xFF120E0A), Color(0xFF0E0B08)),
                 ),
             ),
     ) {
@@ -96,7 +96,7 @@ fun AboutOverlay(
                 .align(Alignment.TopEnd)
                 .size(560.dp)
                 .background(
-                    Brush.radialGradient(listOf(Color(0x334C9AFF), Color.Transparent)),
+                    Brush.radialGradient(listOf(Color(0x33FF7A00), Color.Transparent)),
                 ),
         )
         Box(
@@ -104,7 +104,7 @@ fun AboutOverlay(
                 .align(Alignment.BottomStart)
                 .size(520.dp)
                 .background(
-                    Brush.radialGradient(listOf(Color(0x222E6EB4), Color.Transparent)),
+                    Brush.radialGradient(listOf(Color(0x22FF7A00), Color.Transparent)),
                 ),
         )
 
@@ -155,7 +155,7 @@ fun AboutOverlay(
                         Spacer(Modifier.height(4.dp))
                         Text(
                             t("Tout votre contenu IPTV, sur un seul écran."),
-                            color = AccentBlue,
+                            color = AccentOrange,
                             fontSize = if (compact) 12.sp else 15.sp,
                             fontWeight = FontWeight.Bold,
                         )
@@ -167,13 +167,13 @@ fun AboutOverlay(
                         Box(
                             Modifier
                                 .clip(RoundedCornerShape(11.dp))
-                                .background(AccentBlue.copy(alpha = 0.14f))
-                                .border(1.dp, AccentBlue.copy(alpha = 0.55f), RoundedCornerShape(11.dp))
+                                .background(AccentOrange.copy(alpha = 0.14f))
+                                .border(1.dp, AccentOrange.copy(alpha = 0.55f), RoundedCornerShape(11.dp))
                                 .padding(horizontal = 13.dp, vertical = 7.dp),
                         ) {
                             Text(
                                 "v${BuildConfig.VERSION_NAME}",
-                                color = AccentBlue,
+                                color = AccentOrange,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold,
                             )
@@ -191,7 +191,7 @@ fun AboutOverlay(
                             "détaillées avant lecture, avec une interface pensée pour la télécommande et disponible " +
                             "en français, anglais, espagnol, allemand et arabe.",
                     ),
-                    color = Color(0xFFE6EBF5),
+                    color = Color(0xFFF2EBE2),
                     fontSize = if (compact) 14.sp else 16.sp,
                     lineHeight = if (compact) 22.sp else 26.sp,
                 )
@@ -200,7 +200,7 @@ fun AboutOverlay(
                 Spacer(Modifier.height(22.dp))
                 Text(
                     t("FONCTIONNALITÉS"),
-                    color = AccentBlue,
+                    color = AccentOrange,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 2.4.sp,
@@ -322,7 +322,7 @@ private fun FeatureCard(
         modifier
             .clip(shape)
             .background(Surface1.copy(alpha = 0.72f))
-            .border(1.dp, Color(0xFF223252), shape)
+            .border(1.dp, Color(0xFF2A241E), shape)
             .padding(horizontal = 15.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -330,14 +330,14 @@ private fun FeatureCard(
             Modifier
                 .size(46.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(AccentBlue.copy(alpha = 0.14f))
-                .border(1.dp, AccentBlue.copy(alpha = 0.34f), RoundedCornerShape(12.dp)),
+                .background(AccentOrange.copy(alpha = 0.14f))
+                .border(1.dp, AccentOrange.copy(alpha = 0.34f), RoundedCornerShape(12.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 feature.icon,
                 contentDescription = null,
-                tint = AccentBlue,
+                tint = AccentOrange,
                 modifier = Modifier.size(22.dp),
             )
         }
@@ -372,7 +372,7 @@ private fun Pillar(
     Row(
         modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0x9E0C1424))
+            .background(Color(0x9E14110D))
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -380,7 +380,7 @@ private fun Pillar(
             Modifier
                 .width(3.dp)
                 .height(42.dp)
-                .background(AccentBlue, RoundedCornerShape(2.dp)),
+                .background(AccentOrange, RoundedCornerShape(2.dp)),
         )
         Spacer(Modifier.width(12.dp))
         Column {
@@ -404,7 +404,7 @@ private fun LanguageBadges() {
                 modifier = Modifier
                     .clip(RoundedCornerShape(15.dp))
                     .background(Surface1)
-                    .border(1.dp, Color(0xFF223252), RoundedCornerShape(15.dp))
+                    .border(1.dp, Color(0xFF2A241E), RoundedCornerShape(15.dp))
                     .padding(horizontal = 12.dp, vertical = 6.dp),
             )
         }

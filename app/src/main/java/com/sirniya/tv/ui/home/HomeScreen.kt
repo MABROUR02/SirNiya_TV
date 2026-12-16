@@ -46,7 +46,7 @@ import com.sirniya.tv.ui.components.MatchHero
 import com.sirniya.tv.ui.components.TileCard
 import com.sirniya.tv.ui.components.tvFocusBorder
 import com.sirniya.tv.ui.i18n.t
-import com.sirniya.tv.ui.theme.AccentBlue
+import com.sirniya.tv.ui.theme.AccentOrange
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
 
@@ -67,7 +67,7 @@ fun InicioScreen(
     Column(Modifier.fillMaxSize()) {
         if (state.loading) {
             Box(Modifier.fillMaxSize(), Alignment.Center) {
-                CircularProgressIndicator(color = AccentBlue)
+                CircularProgressIndicator(color = AccentOrange)
             }
             return@Column
         }
@@ -216,7 +216,7 @@ private fun HomeHeader(serverName: String?, demo: Boolean) {
             if (demo) {
                 Text(
                     t("DÉMO"),
-                    color = AccentBlue,
+                    color = AccentOrange,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
@@ -287,7 +287,7 @@ private fun BouquetChip(name: String, count: Int, onClick: () -> Unit) {
         Text(name, color = Color.White, fontSize = 13.sp, maxLines = 1)
         if (count > 0) {
             Spacer(Modifier.width(8.dp))
-            Text(count.toString(), color = AccentBlue, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(count.toString(), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -302,7 +302,7 @@ private fun SectionHeader(title: String, actionLabel: String?, onAction: (() -> 
         Spacer(Modifier.weight(1f))
         if (actionLabel != null && onAction != null) {
             TextButton(onClick = onAction, modifier = Modifier.tvFocusBorder()) {
-                Text(actionLabel, color = AccentBlue, fontSize = 13.sp)
+                Text(actionLabel, color = AccentOrange, fontSize = 13.sp)
             }
         }
     }

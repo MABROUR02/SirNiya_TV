@@ -45,9 +45,9 @@ import coil.compose.AsyncImage
 import com.sirniya.tv.domain.model.VodItem
 import com.sirniya.tv.ui.components.tvFocusBorder
 import com.sirniya.tv.ui.i18n.t
-import com.sirniya.tv.ui.theme.AccentBlue
+import com.sirniya.tv.ui.theme.AccentOrange
 import com.sirniya.tv.ui.theme.LiveRed
-import com.sirniya.tv.ui.theme.NightBlue
+import com.sirniya.tv.ui.theme.NightBlack
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
 
@@ -70,7 +70,7 @@ fun MovieDetailOverlay(
         runCatching { playFocus.requestFocus() }
     }
 
-    Box(modifier.fillMaxSize().background(NightBlue)) {
+    Box(modifier.fillMaxSize().background(NightBlack)) {
         // Image d'ambiance (backdrop) ou affiche en fond très sombre.
         val backdrop = movie.backdropUrl ?: movie.posterUrl
         if (backdrop != null) {
@@ -84,14 +84,14 @@ fun MovieDetailOverlay(
         Box(
             Modifier.fillMaxSize().background(
                 Brush.horizontalGradient(
-                    listOf(Color(0xF5070B14), Color(0xE6070B14), Color(0x99070B14), Color(0x44070B14)),
+                    listOf(Color(0xF5100D0A), Color(0xE6100D0A), Color(0x99100D0A), Color(0x44100D0A)),
                 ),
             ),
         )
         Box(
             Modifier.fillMaxSize().background(
                 Brush.verticalGradient(
-                    listOf(Color(0xE6070B14), Color(0x33070B14), Color(0xD9070B14)),
+                    listOf(Color(0xE6100D0A), Color(0x33100D0A), Color(0xD9100D0A)),
                 ),
             ),
         )
@@ -132,7 +132,7 @@ fun MovieDetailOverlay(
                     .width(250.dp)
                     .aspectRatio(2f / 3f)
                     .clip(posterShape)
-                    .background(Brush.linearGradient(listOf(Color(0xFF213A63), Color(0xFF0C1424))))
+                    .background(Brush.linearGradient(listOf(Color(0xFF3A2C1F), Color(0xFF14110D))))
                     .border(1.dp, Color(0x33FFFFFF), posterShape),
             ) {
                 if (movie.posterUrl != null) {
@@ -146,7 +146,7 @@ fun MovieDetailOverlay(
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text(
                             movie.title.take(2).uppercase(),
-                            color = AccentBlue,
+                            color = AccentOrange,
                             fontSize = 52.sp,
                             fontWeight = FontWeight.Black,
                         )
@@ -159,7 +159,7 @@ fun MovieDetailOverlay(
             Column(Modifier.weight(1f)) {
                 Text(
                     t("FILM"),
-                    color = AccentBlue,
+                    color = AccentOrange,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 2.sp,
@@ -185,7 +185,7 @@ fun MovieDetailOverlay(
                 if (meta.isNotEmpty()) {
                     Text(
                         meta.joinToString("   ·   "),
-                        color = Color(0xFFD7DEEA),
+                        color = Color(0xFFEAE2D8),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -197,7 +197,7 @@ fun MovieDetailOverlay(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(16.dp),
-                            color = AccentBlue,
+                            color = AccentOrange,
                             strokeWidth = 2.dp,
                         )
                         Spacer(Modifier.width(10.dp))
@@ -206,7 +206,7 @@ fun MovieDetailOverlay(
                 } else {
                     Text(
                         movie.plot?.takeIf { it.isNotBlank() } ?: t("Résumé indisponible pour ce film."),
-                        color = Color(0xFFE6EBF5),
+                        color = Color(0xFFF2EBE2),
                         fontSize = 15.sp,
                         lineHeight = 22.sp,
                         maxLines = 7,

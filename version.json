@@ -1,7 +1,7 @@
 {
-    "versionCode":  41,
-    "versionName":  "0.6.22",
+    "versionCode":  1,
+    "versionName":  "0.1",
     "apkUrl":  "https://github.com/MABROUR02/SirNiya_TV/releases/latest/download/SirNiya_TV.apk",
-    "changelog":  "Version initiale SirNiya_TV",
+    "changelog":  "Première version SirNiya_TV : interface orange et noir, mise à jour de la liste des serveurs en ligne.",
     "mandatory":  false
 }

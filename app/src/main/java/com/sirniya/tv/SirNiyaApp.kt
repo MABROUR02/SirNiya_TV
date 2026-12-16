@@ -11,6 +11,7 @@ import com.sirniya.tv.domain.model.Channel
 import com.sirniya.tv.domain.model.NowPlaying
 import com.sirniya.tv.domain.provider.ProviderFactory
 import com.sirniya.tv.update.UpdateManager
+import com.sirniya.tv.update.ServerListUpdater
 import com.sirniya.tv.util.TlsTrust
 import com.sirniya.tv.web.LanWebPortal
 import okhttp3.OkHttpClient
@@ -35,6 +36,7 @@ class AppContainer(app: Application) {
     val favorites = FavoritesRepository(app)
     val webPortal = LanWebPortal(app, servers)
     val updates = UpdateManager(app, http)
+    val serverList = ServerListUpdater(app, http, servers)
 
     /** Élément à lire, posé avant de naviguer vers l'écran du lecteur. */
     @Volatile var nowPlaying: NowPlaying? = null

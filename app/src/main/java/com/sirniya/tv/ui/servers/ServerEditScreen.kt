@@ -21,8 +21,8 @@ import com.sirniya.tv.domain.model.*
 import com.sirniya.tv.ui.components.tvFocusBorder
 import com.sirniya.tv.ui.i18n.t
 import com.sirniya.tv.ui.i18n.tf
-import com.sirniya.tv.ui.theme.AccentBlue
-import com.sirniya.tv.ui.theme.NightBlue
+import com.sirniya.tv.ui.theme.AccentOrange
+import com.sirniya.tv.ui.theme.NightBlack
 import com.sirniya.tv.ui.theme.TextSoft
 import kotlinx.coroutines.launch
 import java.text.DateFormat
@@ -80,7 +80,7 @@ fun ServerEditScreen(serverId: String?, onDone: () -> Unit) {
     }
 
     Column(
-        Modifier.fillMaxSize().background(NightBlue).statusBarsPadding().navigationBarsPadding()
+        Modifier.fillMaxSize().background(NightBlack).statusBarsPadding().navigationBarsPadding()
             .verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -119,7 +119,7 @@ fun ServerEditScreen(serverId: String?, onDone: () -> Unit) {
             }
         }
 
-        testMsg?.let { Text(it, color = if (testOk) AccentBlue else Color(0xFFFF6B6B)) }
+        testMsg?.let { Text(it, color = if (testOk) AccentOrange else Color(0xFFFF6B6B)) }
 
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedButton(enabled = !testing, modifier = Modifier.tvFocusBorder(), onClick = {

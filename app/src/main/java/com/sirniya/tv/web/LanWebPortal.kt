@@ -336,12 +336,12 @@ class LanWebPortal(context: Context, private val repository: ServerRepository) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SirNiya_TV</title>
 <style>
-  body{margin:0;background:#0A0F1C;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  body{margin:0;background:#0A0806;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
   .wrap{max-width:520px;margin:0 auto;padding:26px 18px}
-  .brand{color:#4C9AFF;font-size:20px;font-weight:800;margin-bottom:18px}
+  .brand{color:#FF7A00;font-size:20px;font-weight:800;margin-bottom:18px}
   .card{background:#16233F;border-radius:16px;padding:20px}
   p{font-size:14px;line-height:1.5;color:#B8C2D9;margin:0 0 14px}
-  a{color:#4C9AFF;font-weight:700;text-decoration:none}
+  a{color:#FF7A00;font-weight:700;text-decoration:none}
 </style></head>
 <body><div class="wrap"><div class="brand">SirNiya_TV</div>
 <div class="card"><p>${esc(message)}</p>
@@ -374,14 +374,14 @@ class LanWebPortal(context: Context, private val repository: ServerRepository) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0A0F1C">
+<meta name="theme-color" content="#0A0806">
 <title>SirNiya_TV · Ajouter un serveur</title>
 <style>
   :root{color-scheme:dark}
   *{box-sizing:border-box}
-  body{margin:0;background:#0A0F1C;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  body{margin:0;background:#0A0806;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
   .wrap{max-width:560px;margin:0 auto;padding:22px 18px 44px}
-  .brand{color:#4C9AFF;font-size:20px;font-weight:800;letter-spacing:.3px}
+  .brand{color:#FF7A00;font-size:20px;font-weight:800;letter-spacing:.3px}
   h1{font-size:23px;margin:8px 0 4px}
   .sub{color:#B8C2D9;font-size:13px;margin-bottom:16px}
   .card{background:#16233F;border-radius:16px;padding:18px}
@@ -390,23 +390,23 @@ class LanWebPortal(context: Context, private val repository: ServerRepository) {
     border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
   .types{display:flex;gap:8px;margin-bottom:16px}
   .types label{flex:1;text-align:center;padding:10px 6px;border-radius:10px;background:#0F1930;
-    border:1px solid #223252;font-size:13px;font-weight:700;color:#B8C2D9;cursor:pointer}
-  .types label.on{background:#4C9AFF;border-color:#4C9AFF;color:#000}
+    border:1px solid #2A241E;font-size:13px;font-weight:700;color:#B8C2D9;cursor:pointer}
+  .types label.on{background:#FF7A00;border-color:#FF7A00;color:#000}
   .types input{display:none}
   label.f{display:block;margin-bottom:12px;font-size:12px;color:#B8C2D9}
   label.f input{display:block;width:100%;margin-top:6px;padding:12px;border-radius:10px;
-    border:1px solid #2A3B5E;background:#0C1424;color:#fff;font-size:15px}
-  label.f input:focus{outline:2px solid #4C9AFF;border-color:#4C9AFF}
-  button{width:100%;padding:14px;border:0;border-radius:12px;background:#4C9AFF;color:#000;
+    border:1px solid #2A3B5E;background:#14110D;color:#fff;font-size:15px}
+  label.f input:focus{outline:2px solid #FF7A00;border-color:#FF7A00}
+  button{width:100%;padding:14px;border:0;border-radius:12px;background:#FF7A00;color:#000;
     font-size:16px;font-weight:800;margin-top:4px;cursor:pointer}
   .muted{color:#B8C2D9;font-size:12px}
-  .srv{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #223252;font-size:14px}
+  .srv{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #2A241E;font-size:14px}
   .srv:first-of-type{border-top:0}
   .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .dot{width:9px;height:9px;border-radius:50%;border:1px solid #5b6b8c;flex:0 0 9px}
-  .dot.on{background:#4C9AFF;border-color:#4C9AFF}
+  .dot.on{background:#FF7A00;border-color:#FF7A00}
   .tag{color:#B8C2D9;font-size:10px;background:#0F1930;padding:3px 7px;border-radius:6px;letter-spacing:.4px}
-  .act{color:#4C9AFF;font-size:10px;font-weight:800;letter-spacing:.4px}
+  .act{color:#FF7A00;font-size:10px;font-weight:800;letter-spacing:.4px}
 </style>
 </head>
 <body>
@@ -440,7 +440,7 @@ class LanWebPortal(context: Context, private val repository: ServerRepository) {
     <div class="muted" style="margin-top:10px">Le serveur sera ajouté et activé immédiatement dans l'application.</div>
   </form>
   <div class="card">
-    <div class="muted" style="font-weight:800;color:#4C9AFF;letter-spacing:.6px;margin-bottom:8px">SERVEURS DE L'APPLICATION</div>
+    <div class="muted" style="font-weight:800;color:#FF7A00;letter-spacing:.6px;margin-bottom:8px">SERVEURS DE L'APPLICATION</div>
     $list
   </div>
 </div>

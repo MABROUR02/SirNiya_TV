@@ -31,8 +31,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.sirniya.tv.ui.i18n.t
-import com.sirniya.tv.ui.theme.AccentBlue
-import com.sirniya.tv.ui.theme.FocusPink
+import com.sirniya.tv.ui.theme.AccentOrange
+import com.sirniya.tv.ui.theme.FocusOrange
 import com.sirniya.tv.ui.theme.LiveRed
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
@@ -61,9 +61,9 @@ fun TileCard(
             .aspectRatio(aspectRatio)
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .onFocusChanged { focused = it.isFocused }
-            .border(if (focused) 3.dp else 0.dp, FocusPink, shape)
+            .border(if (focused) 3.dp else 0.dp, FocusOrange, shape)
             .clip(shape)
-            .background(if (focused) FocusPink.copy(alpha = 0.28f) else Surface1)
+            .background(if (focused) FocusOrange.copy(alpha = 0.28f) else Surface1)
             .clickable(onClick = onClick),
     ) {
         if (imageUrl != null) {
@@ -94,7 +94,7 @@ fun TileCard(
         } else {
             Box(
                 Modifier.fillMaxSize().background(
-                    Brush.linearGradient(listOf(Color(0xFF213A63), Color(0xFF0E1B33)))
+                    Brush.linearGradient(listOf(Color(0xFF3A2C1F), Color(0xFF1A1512)))
                 )
             )
         }
@@ -108,7 +108,7 @@ fun TileCard(
                 Text(t("● LIVE"), color = LiveRed, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
             badge?.let {
-                Text(it, color = AccentBlue, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text(it, color = AccentOrange, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             }
             Text(
                 title,

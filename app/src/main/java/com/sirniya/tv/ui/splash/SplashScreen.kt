@@ -37,8 +37,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sirniya.tv.R
 import com.sirniya.tv.ui.i18n.t
-import com.sirniya.tv.ui.theme.AccentBlue
-import com.sirniya.tv.ui.theme.NightBlue
+import com.sirniya.tv.ui.theme.AccentOrange
+import com.sirniya.tv.ui.theme.NightBlack
 import com.sirniya.tv.ui.theme.TextSoft
 import kotlinx.coroutines.delay
 
@@ -64,7 +64,7 @@ fun SplashScreen(onFinished: () -> Unit) {
         onFinished()
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(NightBlue)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(NightBlack)) {
         val compact = maxWidth < 600.dp
 
         Image(
@@ -84,10 +84,10 @@ fun SplashScreen(onFinished: () -> Unit) {
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to Color(0xA605080F),
-                        0.40f to Color(0x5905080F),
-                        0.74f to Color(0xC705080F),
-                        1f to Color(0xF205080F),
+                        0f to Color(0xA6080604),
+                        0.40f to Color(0x59080604),
+                        0.74f to Color(0xC7080604),
+                        1f to Color(0xF2080604),
                     )
                 ),
         )
@@ -101,9 +101,9 @@ fun SplashScreen(onFinished: () -> Unit) {
                 .fillMaxHeight(if (compact) 0.52f else 0.68f)
                 .background(
                     Brush.radialGradient(
-                        0f to Color(0xD905080F),
-                        0.55f to Color(0x9405080F),
-                        1f to Color(0x0005080F),
+                        0f to Color(0xD9080604),
+                        0.55f to Color(0x94080604),
+                        1f to Color(0x00080604),
                     )
                 ),
         )
@@ -128,7 +128,7 @@ fun SplashScreen(onFinished: () -> Unit) {
                 Modifier
                     .width(if (compact) 56.dp else 78.dp)
                     .height(3.dp)
-                    .background(AccentBlue, RoundedCornerShape(2.dp)),
+                    .background(AccentOrange, RoundedCornerShape(2.dp)),
             )
             Spacer(Modifier.height(if (compact) 26.dp else 34.dp))
             Image(
@@ -150,7 +150,7 @@ fun SplashScreen(onFinished: () -> Unit) {
         Box(
             Modifier
                 .fillMaxSize()
-                .background(NightBlue.copy(alpha = curtain.value)),
+                .background(NightBlack.copy(alpha = curtain.value)),
         )
     }
 }

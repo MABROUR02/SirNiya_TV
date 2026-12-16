@@ -35,7 +35,7 @@ import com.sirniya.tv.ui.catalog.CatalogUiState
 import com.sirniya.tv.ui.components.requestTvFocus
 import com.sirniya.tv.ui.components.tvFocusBorder
 import com.sirniya.tv.ui.i18n.t
-import com.sirniya.tv.ui.theme.AccentBlue
+import com.sirniya.tv.ui.theme.AccentOrange
 import com.sirniya.tv.ui.theme.LiveRed
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
@@ -138,14 +138,14 @@ private fun ProgrammeRow(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(if (highlighted) AccentBlue.copy(alpha = 0.14f) else Surface1.copy(alpha = 0.55f))
+            .background(if (highlighted) AccentOrange.copy(alpha = 0.14f) else Surface1.copy(alpha = 0.55f))
             .tvFocusBorder(shape = RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.width(64.dp)) {
-            Text(formatTime(entry.startMillis), color = AccentBlue, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(formatTime(entry.startMillis), color = AccentOrange, fontSize = 14.sp, fontWeight = FontWeight.Bold)
             Text(formatTime(entry.endMillis), color = TextSoft, fontSize = 11.sp)
         }
         Spacer(Modifier.width(12.dp))
@@ -162,7 +162,7 @@ private fun ProgrammeRow(
                 Text(it, color = TextSoft, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        Text("▶", color = if (highlighted) AccentBlue else TextSoft, fontSize = 16.sp)
+        Text("▶", color = if (highlighted) AccentOrange else TextSoft, fontSize = 16.sp)
     }
 }
 

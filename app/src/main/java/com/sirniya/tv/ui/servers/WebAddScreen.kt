@@ -31,8 +31,8 @@ import androidx.compose.ui.unit.sp
 import com.sirniya.tv.SirNiyaApp
 import com.sirniya.tv.ui.components.tvFocusBorder
 import com.sirniya.tv.ui.i18n.t
-import com.sirniya.tv.ui.theme.AccentBlue
-import com.sirniya.tv.ui.theme.NightBlue
+import com.sirniya.tv.ui.theme.AccentOrange
+import com.sirniya.tv.ui.theme.NightBlack
 import com.sirniya.tv.ui.theme.TextSoft
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -69,7 +69,7 @@ fun WebAddScreen(
     Column(
         Modifier
             .fillMaxSize()
-            .background(NightBlue)
+            .background(NightBlack)
             .statusBarsPadding()
             .navigationBarsPadding()
             .padding(horizontal = 22.dp, vertical = 12.dp),
@@ -171,7 +171,7 @@ private fun PortalQrCard(qr: ImageBitmap?) {
             )
         } else {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = AccentBlue)
+                CircularProgressIndicator(color = AccentOrange)
             }
         }
     }
@@ -224,7 +224,7 @@ private fun PortalInfo(
 
             Text(
                 info.shortUrl,
-                color = AccentBlue,
+                color = AccentOrange,
                 fontSize = 21.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = FontFamily.Monospace,

@@ -29,7 +29,7 @@ import com.sirniya.tv.domain.model.type
 import com.sirniya.tv.ui.components.tvFocusBorder
 import com.sirniya.tv.ui.i18n.t
 import com.sirniya.tv.ui.i18n.tf
-import com.sirniya.tv.ui.theme.NightBlue
+import com.sirniya.tv.ui.theme.NightBlack
 import com.sirniya.tv.ui.theme.TextSoft
 import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.ListSerializer
@@ -100,7 +100,7 @@ fun ServersScreen(
     val backFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { backFocus.requestFocus() } }
 
-    Column(Modifier.fillMaxSize().background(NightBlue).statusBarsPadding().padding(24.dp)) {
+    Column(Modifier.fillMaxSize().background(NightBlack).statusBarsPadding().padding(24.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(
                 onClick = onBack,

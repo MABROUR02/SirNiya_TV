@@ -5,16 +5,17 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-val NightBlue = Color(0xFF0A0F1C)
-val Surface1 = Color(0xFF16233F)
-val AccentBlue = Color(0xFF4C9AFF)
-val FocusPink = Color(0xFFFF4D9D)
+// Palette SirNiya_TV : orange et noir.
+val NightBlack = Color(0xFF0A0806)
+val Surface1 = Color(0xFF1E1812)
+val AccentOrange = Color(0xFFFFA400)
+val FocusOrange = Color(0xFFFFC94D)
 val LiveRed = Color(0xFFFF4D4D)
-val TextSoft = Color(0xFFB8C2D9)
+val TextSoft = Color(0xFFC9C0B6)
 
 private val scheme = darkColorScheme(
-    primary = AccentBlue,
-    background = NightBlue,
+    primary = AccentOrange,
+    background = NightBlack,
     surface = Surface1,
     onPrimary = Color.Black,
     onBackground = Color.White,

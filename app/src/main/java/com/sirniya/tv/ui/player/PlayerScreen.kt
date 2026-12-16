@@ -59,7 +59,7 @@ import com.sirniya.tv.domain.model.StreamRequest
 import com.sirniya.tv.ui.components.tvFocusBorder
 import com.sirniya.tv.ui.i18n.t
 import com.sirniya.tv.ui.i18n.tf
-import com.sirniya.tv.ui.theme.AccentBlue
+import com.sirniya.tv.ui.theme.AccentOrange
 import com.sirniya.tv.ui.theme.TextSoft
 import com.sirniya.tv.util.NetworkBypass
 import okhttp3.OkHttpClient
@@ -96,7 +96,7 @@ fun PlayerScreen(
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         when (val s = state) {
             PlayerUiState.Loading ->
-                CircularProgressIndicator(Modifier.align(Alignment.Center), color = AccentBlue)
+                CircularProgressIndicator(Modifier.align(Alignment.Center), color = AccentOrange)
 
             is PlayerUiState.Ready ->
                 VideoSurface(
@@ -300,7 +300,7 @@ private fun ChannelListOverlay(
                     .align(Alignment.CenterEnd)
                     .fillMaxHeight()
                     .width(panelWidth)
-                    .background(Color(0xF20C1424))
+                    .background(Color(0xF214110D))
                     .padding(vertical = 18.dp),
             ) {
                 Text(
@@ -333,7 +333,7 @@ private fun ChannelListOverlay(
                                 )
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(
-                                    if (isCurrent) AccentBlue.copy(alpha = 0.18f)
+                                    if (isCurrent) AccentOrange.copy(alpha = 0.18f)
                                     else Color.Transparent
                                 )
                                 .tvFocusBorder(shape = RoundedCornerShape(8.dp))
@@ -343,13 +343,13 @@ private fun ChannelListOverlay(
                         ) {
                             Text(
                                 ch.number?.toString() ?: "•",
-                                color = if (isCurrent) AccentBlue else TextSoft,
+                                color = if (isCurrent) AccentOrange else TextSoft,
                                 fontSize = 12.sp,
                                 modifier = Modifier.width(38.dp),
                             )
                             Text(
                                 ch.name,
-                                color = if (isCurrent) AccentBlue else Color.White,
+                                color = if (isCurrent) AccentOrange else Color.White,
                                 fontSize = 15.sp,
                                 fontWeight = if (isCurrent) FontWeight.SemiBold else FontWeight.Normal,
                                 maxLines = 1,

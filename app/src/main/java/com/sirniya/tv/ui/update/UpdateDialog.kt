@@ -35,7 +35,7 @@ import com.sirniya.tv.update.UpdateUiState
 import com.sirniya.tv.ui.components.tvFocusBorder
 import com.sirniya.tv.ui.i18n.t
 import com.sirniya.tv.ui.i18n.tf
-import com.sirniya.tv.ui.theme.AccentBlue
+import com.sirniya.tv.ui.theme.AccentOrange
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
 
@@ -72,7 +72,7 @@ fun UpdateDialog(
         ),
     ) {
         Surface(
-            color = Color(0xFF101B31),
+            color = Color(0xFF1B1611),
             shape = RoundedCornerShape(22.dp),
             shadowElevation = 26.dp,
             modifier = Modifier.widthIn(max = 540.dp).fillMaxWidth(0.92f),
@@ -120,20 +120,20 @@ fun UpdateDialog(
                             LinearProgressIndicator(
                                 progress = progress.coerceIn(0f, 1f),
                                 modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
-                                color = AccentBlue,
+                                color = AccentOrange,
                                 trackColor = Surface1,
                             )
                             Spacer(Modifier.height(8.dp))
                             Text(
                                 "${(progress * 100).toInt()} %",
-                                color = AccentBlue,
+                                color = AccentOrange,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
                             )
                         } else {
                             LinearProgressIndicator(
                                 modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
-                                color = AccentBlue,
+                                color = AccentOrange,
                                 trackColor = Surface1,
                             )
                             Spacer(Modifier.height(8.dp))
@@ -201,10 +201,10 @@ private fun Header(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(48.dp).background(AccentBlue.copy(alpha = 0.16f), CircleShape),
+            Modifier.size(48.dp).background(AccentOrange.copy(alpha = 0.16f), CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            Text("↑", color = AccentBlue, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+            Text("↑", color = AccentOrange, fontSize = 26.sp, fontWeight = FontWeight.Bold)
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
@@ -239,7 +239,7 @@ private fun Changelog(info: UpdateInfo) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     t("NOUVEAUTÉS"),
-                    color = AccentBlue,
+                    color = AccentOrange,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp,

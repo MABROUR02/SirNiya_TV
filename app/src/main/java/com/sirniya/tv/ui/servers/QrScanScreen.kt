@@ -67,8 +67,8 @@ import com.sirniya.tv.domain.model.XtreamServer
 import com.sirniya.tv.domain.model.type
 import com.sirniya.tv.ui.i18n.t
 import com.sirniya.tv.ui.i18n.tf
-import com.sirniya.tv.ui.theme.AccentBlue
-import com.sirniya.tv.ui.theme.NightBlue
+import com.sirniya.tv.ui.theme.AccentOrange
+import com.sirniya.tv.ui.theme.NightBlack
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
 import com.google.android.gms.tasks.Task
@@ -162,7 +162,7 @@ fun QrScanScreen(
     Column(
         Modifier
             .fillMaxSize()
-            .background(NightBlue)
+            .background(NightBlack)
             .statusBarsPadding()
             .navigationBarsPadding(),
     ) {
@@ -194,7 +194,7 @@ fun QrScanScreen(
                     Modifier
                         .align(Alignment.BottomCenter)
                         .padding(bottom = 18.dp)
-                        .background(Color(0xAA05080F), RoundedCornerShape(20.dp))
+                        .background(Color(0xAA080604), RoundedCornerShape(20.dp))
                         .padding(horizontal = 18.dp, vertical = 9.dp),
                 ) {
                     Text(t("Placez le code QR dans le cadre"), color = Color.White, fontSize = 13.sp)
@@ -205,7 +205,7 @@ fun QrScanScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Text("▣", color = AccentBlue, fontSize = 54.sp)
+                    Text("▣", color = AccentOrange, fontSize = 54.sp)
                     Spacer(Modifier.height(14.dp))
                     Text(
                         if (!hasCamera) t("Aucune caméra détectée sur cet appareil.")
@@ -236,7 +236,7 @@ fun QrScanScreen(
                             CircularProgressIndicator(
                                 modifier = Modifier.width(18.dp).height(18.dp),
                                 strokeWidth = 2.dp,
-                                color = AccentBlue,
+                                color = AccentOrange,
                             )
                             Spacer(Modifier.width(10.dp))
                             Text(t("Analyse…"))
@@ -256,7 +256,7 @@ fun QrScanScreen(
                 CircularProgressIndicator(
                     modifier = Modifier.width(16.dp).height(16.dp),
                     strokeWidth = 2.dp,
-                    color = AccentBlue,
+                    color = AccentOrange,
                 )
                 Spacer(Modifier.width(10.dp))
                 Text(t("Analyse de l'image…"), color = TextSoft, fontSize = 12.sp)
@@ -299,7 +299,7 @@ fun QrScanScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
                         server.type.name,
-                        color = AccentBlue,
+                        color = AccentOrange,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -490,8 +490,8 @@ private fun ScanReticle() {
             Triple(Offset(left + side, top + side), -1f, -1f),
         )
         for ((p, dx, dy) in corners) {
-            drawLine(AccentBlue, p, Offset(p.x + dx * len, p.y), stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
-            drawLine(AccentBlue, p, Offset(p.x, p.y + dy * len), stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            drawLine(AccentOrange, p, Offset(p.x + dx * len, p.y), stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            drawLine(AccentOrange, p, Offset(p.x, p.y + dy * len), stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
         }
     }
 }

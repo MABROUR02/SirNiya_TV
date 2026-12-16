@@ -47,8 +47,8 @@ import com.sirniya.tv.ui.components.requestTvFocus
 import com.sirniya.tv.ui.components.tvFocusBorder
 import com.sirniya.tv.ui.i18n.t
 import com.sirniya.tv.ui.i18n.tf
-import com.sirniya.tv.ui.theme.AccentBlue
-import com.sirniya.tv.ui.theme.NightBlue
+import com.sirniya.tv.ui.theme.AccentOrange
+import com.sirniya.tv.ui.theme.NightBlack
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
 
@@ -95,8 +95,8 @@ fun VodScreen(
 
         TabRow(
             selectedTabIndex = tab,
-            containerColor = NightBlue,
-            contentColor = AccentBlue,
+            containerColor = NightBlack,
+            contentColor = AccentOrange,
         ) {
             Tab(
                 selected = tab == 0,
@@ -200,7 +200,7 @@ private fun CategoryStrip(
                 modifier = Modifier
                     .then(if (index == 0 && firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier)
                     .clip(RoundedCornerShape(18.dp))
-                    .background(if (selected) AccentBlue else Surface1)
+                    .background(if (selected) AccentOrange else Surface1)
                     .tvFocusBorder(shape = RoundedCornerShape(18.dp))
                     .clickable { onSelect(cat.id) }
                     .padding(horizontal = 14.dp, vertical = 8.dp),
@@ -221,7 +221,7 @@ private fun VodContent(
     Box(Modifier.fillMaxSize()) {
         when {
             loading -> CircularProgressIndicator(
-                color = AccentBlue,
+                color = AccentOrange,
                 modifier = Modifier.align(Alignment.Center),
             )
 
