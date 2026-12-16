@@ -2,6 +2,8 @@
     "versionCode":  1,
     "versionName":  "0.1",
     "apkUrl":  "https://github.com/MABROUR02/SirNiya_TV/releases/latest/download/SirNiya_TV.apk",
-    "changelog":  "Première version SirNiya_TV : interface orange et noir, mise à jour de la liste des serveurs en ligne.",
+    "sizeBytes":  50062578,
+    "sha256":  "cca7dfb9678babcec8c6f422ed8294782bdd0f042be475648b85769195005c69",
+    "changelog":  "Première version SirNiya_TV : interface orange et jaune, mise à jour de l'application et de la liste des serveurs en ligne.",
     "mandatory":  false
 }
