@@ -1,9 +1,9 @@
 {
-    "versionCode":  3,
-    "versionName":  "0.3",
+    "versionCode":  4,
+    "versionName":  "0.4",
     "apkUrl":  "https://github.com/MABROUR02/SirNiya_TV/releases/latest/download/SirNiya_TV.apk",
-    "sizeBytes":  27292139,
-    "sha256":  "fbb3e1e55d307fb9d4fd5272a56a95d0bd399b1d20c5f8dd6771183d77302054",
-    "changelog":  "Version 0.3 : « Continuer à regarder » sur l'accueil (reprise de lecture des films et séries à la position quittée, barre de progression sur les cartes, bouton Effacer) et accueil enrichi.",
+    "sizeBytes":  34242747,
+    "sha256":  "9eb4a580acaa6bbf62c61f26568ce802efe4854f4a198e0d39554490f4bece74",
+    "changelog":  "Version 0.4 : thèmes (Signature/Cinema Night/Stadium Neon), réglages compacts, Sports en direct en grille 2x2, favori TV au D-pad, nouveau splash et icône, corrections navigation/traductions.",
     "mandatory":  false
 }
