@@ -1,7 +1,7 @@
 {
     "versionCode":  3,
     "versionName":  "0.3",
-    "apkUrl":  "http://127.0.0.1:8765/SirNiya_TV.apk",
+    "apkUrl":  "https://github.com/MABROUR02/SirNiya_TV/releases/latest/download/SirNiya_TV.apk",
     "sizeBytes":  27292139,
     "sha256":  "fbb3e1e55d307fb9d4fd5272a56a95d0bd399b1d20c5f8dd6771183d77302054",
     "changelog":  "Version 0.3 : « Continuer à regarder » sur l'accueil (reprise de lecture des films et séries à la position quittée, barre de progression sur les cartes, bouton Effacer) et accueil enrichi.",
