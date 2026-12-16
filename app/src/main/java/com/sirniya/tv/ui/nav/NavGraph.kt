@@ -14,6 +14,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sirniya.tv.SirNiyaApp
 import com.sirniya.tv.domain.model.NowPlaying
 import com.sirniya.tv.domain.model.PlayableRef
@@ -47,18 +48,33 @@ fun SirNiyaNavHost(widthClass: WindowWidthSizeClass) {
     val onMain = entry?.destination?.route == Routes.MAIN
     LaunchedEffect(onMain) { if (onMain) mainResumeTick++ }
 
+    // Films / épisodes commencés : alimentent « Continuer à regarder ».
+    val history by container.history.entries.collectAsStateWithLifecycle()
+
     NavHost(navController = nav, startDestination = Routes.MAIN) {
         composable(Routes.MAIN) {
             MainShell(
                 widthClass = widthClass,
                 resumeTick = mainResumeTick,
+                history = history,
+                onResume = { entry ->
+                    container.liveQueue = emptyList()
+                    container.nowPlaying = NowPlaying(entry.ref, entry.title, entry.subtitle, entry.imageUrl)
+                    nav.navigate(Routes.PLAYER)
+                },
+                onClearHistory = { container.history.clear() },
                 onPlayChannel = { channel, queue ->
                     container.liveQueue = queue
-                    container.nowPlaying = NowPlaying(channel.playableRef(), channel.name)
+                    container.nowPlaying = NowPlaying(channel.playableRef(), channel.name, imageUrl = channel.logoUrl)
                     nav.navigate(Routes.PLAYER)
                 },
                 onPlayMovie = { movie ->
-                    container.nowPlaying = NowPlaying(movie.playableRef(), movie.title)
+                    container.nowPlaying = NowPlaying(
+                        movie.playableRef(),
+                        movie.title,
+                        subtitle = movie.year,
+                        imageUrl = movie.posterUrl,
+                    )
                     nav.navigate(Routes.PLAYER)
                 },
                 onPlaySeriesEpisode = { series, episode ->
@@ -70,7 +86,12 @@ fun SirNiyaNavHost(widthClass: WindowWidthSizeClass) {
                         directUrl = episode.directUrl,
                         cmd = episode.cmd,
                     )
-                    container.nowPlaying = NowPlaying(ref, "${series.title} · ${episode.title}")
+                    container.nowPlaying = NowPlaying(
+                        ref,
+                        "${series.title} · ${episode.title}",
+                        subtitle = "S${episode.season} · E${episode.number}",
+                        imageUrl = series.posterUrl,
+                    )
                     nav.navigate(Routes.PLAYER)
                 },
                 onOpenServers = { nav.navigate(Routes.SERVERS) },

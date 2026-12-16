@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sirniya.tv.R
+import com.sirniya.tv.data.WatchEntry
 import com.sirniya.tv.domain.model.Category
 import com.sirniya.tv.domain.model.Channel
 import com.sirniya.tv.domain.model.SeriesItem
@@ -46,6 +47,7 @@ import com.sirniya.tv.ui.components.MatchHero
 import com.sirniya.tv.ui.components.TileCard
 import com.sirniya.tv.ui.components.tvFocusBorder
 import com.sirniya.tv.ui.i18n.t
+import com.sirniya.tv.ui.i18n.tf
 import com.sirniya.tv.ui.theme.AccentOrange
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
@@ -57,6 +59,9 @@ import com.sirniya.tv.ui.theme.TextSoft
 @Composable
 fun InicioScreen(
     state: CatalogUiState,
+    resumeItems: List<WatchEntry> = emptyList(),
+    onResume: (WatchEntry) -> Unit = {},
+    onClearHistory: () -> Unit = {},
     onPlayChannel: (Channel, List<Channel>) -> Unit,
     onOpenMovie: (VodItem) -> Unit,
     onOpenSeries: (SeriesItem) -> Unit,
@@ -90,6 +95,34 @@ fun InicioScreen(
                 }
             }
 
+            if (resumeItems.isNotEmpty()) {
+                item(key = "resume-title") {
+                    SectionHeader(
+                        title = t("Continuer à regarder"),
+                        actionLabel = t("Effacer"),
+                        onAction = onClearHistory,
+                    )
+                }
+                item(key = "resume-row") {
+                    LazyRow(
+                        contentPadding = PaddingValues(horizontal = 24.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        items(resumeItems.take(12), key = { "r-" + it.key }) { entry ->
+                            TileCard(
+                                title = entry.title,
+                                subtitle = entry.remainingMinutes?.let { tf("reste %d min", it) }
+                                    ?: t("Reprendre"),
+                                imageUrl = entry.imageUrl,
+                                progress = entry.progress,
+                                modifier = Modifier.width(250.dp),
+                                onClick = { onResume(entry) },
+                            )
+                        }
+                    }
+                }
+            }
+
             item(key = "bouquets") {
                 BouquetStrip(
                     categories = state.categories,
@@ -98,7 +131,6 @@ fun InicioScreen(
                     onOpenSports = onOpenSports,
                 )
             }
-
             if (state.channels.isNotEmpty()) {
                 item(key = "live-title") {
                     SectionHeader(

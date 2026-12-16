@@ -7,7 +7,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -49,6 +52,8 @@ fun TileCard(
     imageUrl: String? = null,
     isLive: Boolean = false,
     badge: String? = null,
+    /** Avancement 0..1 : affiche une fine barre orange en bas (reprise de lecture). */
+    progress: Float? = null,
     aspectRatio: Float = 16f / 9f,
     onClick: () -> Unit,
 ) {
@@ -98,12 +103,28 @@ fun TileCard(
                 )
             )
         }
-        Box(
-            Modifier.fillMaxSize().background(
+        Box(Modifier.fillMaxSize().background(
                 Brush.verticalGradient(listOf(Color.Transparent, Color(0xD9000000)))
             )
         )
-        Column(Modifier.align(Alignment.BottomStart).padding(8.dp)) {
+        if (progress != null) {
+            // Barre de progression de « Continuer à regarder ».
+            Box(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(4.dp)
+                    .background(Color(0x66000000)),
+            ) {
+                Box(
+                    Modifier
+                        .fillMaxWidth(progress.coerceIn(0f, 1f))
+                        .fillMaxHeight()
+                        .background(AccentOrange),
+                )
+            }
+        }
+        Column(Modifier.align(Alignment.BottomStart).padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = if (progress != null) 11.dp else 8.dp)) {
             if (isLive) {
                 Text(t("● LIVE"), color = LiveRed, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }

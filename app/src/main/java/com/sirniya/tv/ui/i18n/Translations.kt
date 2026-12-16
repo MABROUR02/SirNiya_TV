@@ -30,6 +30,11 @@ internal val FR: Map<String, String> = mapOf(
 )
 
 internal val EN: Map<String, String> = mapOf(
+    // Reprise de lecture
+    "Continuer à regarder" to "Continue watching",
+    "Reprendre" to "Resume",
+    "reste %d min" to "%d min left",
+    "Effacer" to "Clear",
     // Mises à jour
     "Mettre à jour l'application" to "Update app",
     "SirNiya_TV est déjà à jour." to "SirNiya_TV is already up to date.",
@@ -301,6 +306,11 @@ internal val EN: Map<String, String> = mapOf(
 )
 
 internal val ES: Map<String, String> = mapOf(
+    // Reprise de lecture
+    "Continuer à regarder" to "Seguir viendo",
+    "Reprendre" to "Reanudar",
+    "reste %d min" to "quedan %d min",
+    "Effacer" to "Borrar",
     // Actualizaciones
     "Mettre à jour l'application" to "Actualizar la aplicación",
     "SirNiya_TV est déjà à jour." to "SirNiya_TV ya está actualizada.",
@@ -555,6 +565,11 @@ internal val ES: Map<String, String> = mapOf(
 )
 
 internal val AR: Map<String, String> = mapOf(
+    // متابعة المشاهدة
+    "Continuer à regarder" to "متابعة المشاهدة",
+    "Reprendre" to "استئناف",
+    "reste %d min" to "متبقي %d د",
+    "Effacer" to "حذف",
     "Activer" to "تفعيل",
     "Connexion OK · %s activé" to "اتصال ناجح · تم تفعيل %s",
     "Récupérer" to "استعادة",
@@ -809,6 +824,11 @@ internal val AR: Map<String, String> = mapOf(
 )
 
 internal val DE: Map<String, String> = mapOf(
+    // Weiterschauen
+    "Continuer à regarder" to "Weiterschauen",
+    "Reprendre" to "Fortsetzen",
+    "reste %d min" to "noch %d Min.",
+    "Effacer" to "Löschen",
     // Updates
     "Mettre à jour l'application" to "App aktualisieren",
     "SirNiya_TV est déjà à jour." to "SirNiya_TV ist bereits aktuell.",

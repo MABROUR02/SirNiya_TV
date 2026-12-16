@@ -1,5 +1,7 @@
 package com.sirniya.tv.domain.model
 
+import kotlinx.serialization.Serializable
+
 enum class ContentType { LIVE, VOD, SERIES }
 
 data class Category(
@@ -94,6 +96,7 @@ data class AccountInfo(
 )
 
 /** Référence unique vers un élément lisible, indépendante du type de serveur. */
+@Serializable
 data class PlayableRef(
     val serverId: String,
     val kind: ContentType,

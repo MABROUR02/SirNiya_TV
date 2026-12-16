@@ -7,6 +7,7 @@ import coil.disk.DiskCache
 import coil.memory.MemoryCache
 import com.sirniya.tv.data.FavoritesRepository
 import com.sirniya.tv.data.ServerRepository
+import com.sirniya.tv.data.WatchHistoryRepository
 import com.sirniya.tv.domain.model.Channel
 import com.sirniya.tv.domain.model.NowPlaying
 import com.sirniya.tv.domain.provider.ProviderFactory
@@ -34,6 +35,7 @@ class AppContainer(app: Application) {
     val servers = ServerRepository(app)
     val providers = ProviderFactory(http)
     val favorites = FavoritesRepository(app)
+    val history = WatchHistoryRepository(app)
     val webPortal = LanWebPortal(app, servers)
     val updates = UpdateManager(app, http)
     val serverList = ServerListUpdater(app, http, servers)

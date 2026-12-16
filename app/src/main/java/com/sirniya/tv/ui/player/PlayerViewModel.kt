@@ -8,7 +8,9 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.sirniya.tv.AppContainer
 import com.sirniya.tv.SirNiyaApp
 import com.sirniya.tv.data.ServerRepository
+import com.sirniya.tv.data.WatchEntry
 import com.sirniya.tv.domain.model.Channel
+import com.sirniya.tv.domain.model.ContentType
 import com.sirniya.tv.domain.model.NowPlaying
 import com.sirniya.tv.domain.model.StreamRequest
 import com.sirniya.tv.domain.model.playableRef
@@ -37,6 +39,8 @@ class PlayerViewModel(
     /** Chaînes du bouquet courant : sert à la liste de zapping du lecteur. */
     val queue: List<Channel> = container.liveQueue
 
+    private val history = container.history
+
     private val _state = MutableStateFlow<PlayerUiState>(PlayerUiState.Loading)
     val state: StateFlow<PlayerUiState> = _state.asStateFlow()
 
@@ -44,10 +48,34 @@ class PlayerViewModel(
 
     /** Change de chaîne sans quitter le lecteur (liste de zapping). */
     fun playChannel(channel: Channel) {
-        val np = NowPlaying(channel.playableRef(), channel.name)
+        val np = NowPlaying(channel.playableRef(), channel.name, imageUrl = channel.logoUrl)
         container.nowPlaying = np
         nowPlaying = np
         load()
+    }
+
+    /** Position de reprise pour le film / l'épisode courant (0 en direct). */
+    fun savedPositionMs(): Long {
+        val np = nowPlaying ?: return 0
+        if (np.ref.kind == ContentType.LIVE) return 0
+        return history.positionFor(np.ref)
+    }
+
+    /** Mémorise l'avancement pour « Continuer à regarder » (films et séries uniquement). */
+    fun saveProgress(positionMs: Long, durationMs: Long) {
+        val np = nowPlaying ?: return
+        if (np.ref.kind == ContentType.LIVE) return
+        history.record(
+            WatchEntry(
+                ref = np.ref,
+                title = np.title,
+                subtitle = np.subtitle,
+                imageUrl = np.imageUrl,
+                positionMs = positionMs,
+                durationMs = durationMs,
+                updatedAt = System.currentTimeMillis(),
+            ),
+        )
     }
 
     /** (Re)résout le lien de lecture : utile pour Stalker, dont les liens expirent. */

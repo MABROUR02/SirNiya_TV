@@ -21,6 +21,10 @@ data class Shelf(
 data class NowPlaying(
     val ref: PlayableRef,
     val title: String,
+    /** Complément affiché dans « Continuer à regarder » (année, saison/épisode…). */
+    val subtitle: String? = null,
+    /** Affiche / logo conservé pour la carte de reprise. */
+    val imageUrl: String? = null,
 )
 
 /** Bandeau principal : affiche du match / programme en cours. */

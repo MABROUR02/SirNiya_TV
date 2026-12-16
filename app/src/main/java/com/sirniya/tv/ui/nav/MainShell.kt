@@ -61,6 +61,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sirniya.tv.BuildConfig
 import com.sirniya.tv.LocalTvKeyHandler
+import com.sirniya.tv.data.WatchEntry
 import com.sirniya.tv.domain.model.Channel
 import com.sirniya.tv.domain.model.Episode
 import com.sirniya.tv.domain.model.SeriesItem
@@ -95,6 +96,9 @@ import com.sirniya.tv.util.exitApplication
 fun MainShell(
     widthClass: WindowWidthSizeClass,
     resumeTick: Int = 0,
+    history: List<WatchEntry> = emptyList(),
+    onResume: (WatchEntry) -> Unit = {},
+    onClearHistory: () -> Unit = {},
     onPlayChannel: (Channel, List<Channel>) -> Unit,
     onPlayMovie: (VodItem) -> Unit,
     onPlaySeriesEpisode: (SeriesItem, Episode) -> Unit,
@@ -164,8 +168,10 @@ fun MainShell(
         when (selected) {
             AppDestination.HOME -> InicioScreen(
                 state = state,
-                onPlayChannel = onPlayChannel,
-                onOpenMovie = vm::openMovie,
+                resumeItems = history,
+                onResume = onResume,
+                onClearHistory = onClearHistory,
+                onPlayChannel = onPlayChannel,                onOpenMovie = vm::openMovie,
                 onOpenSeries = vm::openSeries,
                 onOpenTv = { select(AppDestination.TV) },
                 onOpenVod = { select(AppDestination.VOD) },

@@ -62,6 +62,7 @@ import com.sirniya.tv.ui.i18n.tf
 import com.sirniya.tv.ui.theme.AccentOrange
 import com.sirniya.tv.ui.theme.TextSoft
 import com.sirniya.tv.util.NetworkBypass
+import kotlinx.coroutines.delay
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 
@@ -102,6 +103,8 @@ fun PlayerScreen(
                 VideoSurface(
                     request = s.request,
                     title = vm.nowPlaying?.title,
+                    startPositionMs = vm.savedPositionMs(),
+                    onSaveProgress = vm::saveProgress,
                     canZap = canZap,
                     onShowChannels = { showChannels = true },
                     onPlayerViewCreated = { playerViewRef.value = it },
@@ -139,6 +142,8 @@ fun PlayerScreen(
 private fun VideoSurface(
     request: StreamRequest,
     title: String?,
+    startPositionMs: Long,
+    onSaveProgress: (Long, Long) -> Unit,
     canZap: Boolean,
     onShowChannels: () -> Unit,
     onPlayerViewCreated: (PlayerView) -> Unit,
@@ -180,9 +185,23 @@ private fun VideoSurface(
             .build()
             .apply {
                 setMediaItem(MediaItem.fromUri(request.url))
+                // Reprise : la position est appliquée avant prepare(), sans flash au début.
+                if (startPositionMs > 0) seekTo(startPositionMs)
                 playWhenReady = true
                 prepare()
             }
+    }
+
+    // Sauvegarde régulière de la position (films / séries) pour « Continuer à regarder ».
+    val saveProgress = rememberUpdatedState(onSaveProgress)
+    LaunchedEffect(player) {
+        while (true) {
+            delay(5_000)
+            val duration = player.duration
+            if (player.isPlaying) {
+                saveProgress.value(player.currentPosition, if (duration > 0) duration else 0L)
+            }
+        }
     }
 
     DisposableEffect(player) {
@@ -205,6 +224,12 @@ private fun VideoSurface(
         player.addListener(listener)
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
+            // Dernière position mémorisée même si l'utilisateur quitte avant le
+            // prochain enregistrement périodique.
+            runCatching {
+                val duration = player.duration
+                saveProgress.value(player.currentPosition, if (duration > 0) duration else 0L)
+            }
             lifecycleOwner.lifecycle.removeObserver(observer)
             player.removeListener(listener)
             player.release()
