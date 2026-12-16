@@ -1,9 +1,9 @@
 {
-    "versionCode":  2,
-    "versionName":  "0.2",
+    "versionCode":  3,
+    "versionName":  "0.3",
     "apkUrl":  "https://github.com/MABROUR02/SirNiya_TV/releases/latest/download/SirNiya_TV.apk",
-    "sizeBytes":  27292125,
-    "sha256":  "e23d2d631b4374697fcb912ebcbe477d79e44b700f033fac19ce283ec04a69e1",
-    "changelog":  "Version 0.2 : APK optimisé (R8, 27 Mo), signature protégée par keystore dédié (mise à jour sans désinstallation), mise à jour de l'application et de la liste des serveurs en ligne.",
+    "sizeBytes":  27292139,
+    "sha256":  "fbb3e1e55d307fb9d4fd5272a56a95d0bd399b1d20c5f8dd6771183d77302054",
+    "changelog":  "Version 0.3 : « Continuer à regarder » sur l'accueil (reprise de lecture des films et séries à la position quittée, barre de progression sur les cartes, bouton Effacer) et accueil enrichi.",
     "mandatory":  false
 }
