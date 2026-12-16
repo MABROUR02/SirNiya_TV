@@ -34,7 +34,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -170,6 +169,7 @@ fun TvScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     itemsIndexed(visible, key = { _, ch -> ch.id }) { index, ch ->
+                        val fav = ch.favoriteKey() in state.favorites
                         Column {
                             TileCard(
                                 title = ch.name,
@@ -190,15 +190,12 @@ fun TvScreen(
                                     )
                                 } ?: Spacer(Modifier.weight(1f))
                                 Text(
-                                    "★",
-                                    color = AccentOrange,
+                                    if (fav) "★" else "☆",
+                                    color = if (fav) AccentOrange else TextSoft,
                                     fontSize = 16.sp,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(6.dp))
                                         .tvFocusBorder(shape = RoundedCornerShape(6.dp))
-                                        // L'étoile reste tactile mais ne capte plus le D-pad :
-                                        // la navigation télécommande passe de tuile en tuile.
-                                        .focusProperties { canFocus = false }
                                         .clickable { onToggleFavorite(ch.favoriteKey()) }
                                         .padding(horizontal = 6.dp, vertical = 2.dp),
                                 )

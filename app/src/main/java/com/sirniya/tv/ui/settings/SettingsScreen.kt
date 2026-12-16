@@ -1,11 +1,11 @@
 package com.sirniya.tv.ui.settings
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,9 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedButton
@@ -28,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
@@ -35,9 +34,9 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sirniya.tv.BuildConfig
 import com.sirniya.tv.SirNiyaApp
 import com.sirniya.tv.domain.model.type
 import com.sirniya.tv.ui.catalog.CatalogUiState
@@ -48,11 +47,16 @@ import com.sirniya.tv.ui.i18n.Lang
 import com.sirniya.tv.ui.i18n.t
 import com.sirniya.tv.ui.i18n.tf
 import com.sirniya.tv.ui.theme.AccentOrange
+import com.sirniya.tv.ui.theme.AppPalette
+import com.sirniya.tv.ui.theme.AppTheme
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
 import kotlinx.coroutines.launch
 
-/** « Ajustes » : serveur actif, rafraîchissement et informations de l'application. */
+/**
+ * « Ajustes » : serveur actif et langues à gauche, catalogue à droite,
+ * informations de l'application en bas (disposition de référence).
+ */
 @Composable
 fun SettingsScreen(
     state: CatalogUiState,
@@ -60,7 +64,6 @@ fun SettingsScreen(
     onRefresh: () -> Unit,
     onCheckUpdate: () -> Unit,
     onOpenAbout: () -> Unit,
-    onRequestExit: () -> Unit,
 ) {
     // Focus D-pad sur la première action utile à l'ouverture de l'écran.
     val firstFocus = remember { FocusRequester() }
@@ -76,106 +79,90 @@ fun SettingsScreen(
     Column(
         Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(start = 24.dp, end = 24.dp, top = 14.dp, bottom = 28.dp),
+            .padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 10.dp),
     ) {
-        Text(t("Ajustes"), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-        Text(t("Serveur, catalogue et application"), color = TextSoft, fontSize = 12.sp)
+        Text(t("Ajustes"), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Text(t("Serveur, catalogue et application"), color = TextSoft, fontSize = 11.sp)
 
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(10.dp))
 
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(Surface1.copy(alpha = 0.55f))
-                .padding(18.dp),
-        ) {
-            Text(t("Serveur actif"), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(4.dp))
-            Text(
-                state.server?.name ?: t("Aucun serveur — mode démonstration"),
-                color = Color.White,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-            state.server?.let {
-                Text(it.type.name, color = TextSoft, fontSize = 12.sp)
+        Row(Modifier.fillMaxWidth()) {
+            Column(Modifier.weight(1f)) {
+                SettingsCard {
+                    Text(t("Serveur actif"), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        state.server?.name ?: t("Aucun serveur — mode démonstration"),
+                        color = Color.White,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    state.server?.let {
+                        Text(it.type.name, color = TextSoft, fontSize = 11.sp)
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        PillButton(
+                            label = t("Gérer les serveurs"),
+                            onClick = onOpenServers,
+                            modifier = Modifier.focusRequester(firstFocus),
+                        )
+                        PillButton(
+                            label = t("Actualiser"),
+                            onClick = onRefresh,
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(10.dp))
+
+                SettingsCard {
+                    Text(t("Langue"), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(6.dp))
+                    LanguageChips()
+                    Spacer(Modifier.height(10.dp))
+                    Text(t("Thème"), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(6.dp))
+                    ThemeChips()
+                }
             }
-            Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Button(
-                    onClick = onOpenServers,
-                    modifier = Modifier.focusRequester(firstFocus).tvFocusBorder(),
-                ) { Text(t("Gérer les serveurs")) }
-                OutlinedButton(onClick = onRefresh, modifier = Modifier.tvFocusBorder()) { Text(t("Actualiser")) }
+
+            Spacer(Modifier.width(16.dp))
+
+            Column(Modifier.weight(1f)) {
+                SettingsCard {
+                    Text(t("Catalogue"), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(6.dp))
+                    StatRow(t("Bouquets"), state.categories.size)
+                    StatRow(t("Chaînes"), state.channels.size)
+                    StatRow(t("Películas"), state.movies.size)
+                    StatRow(t("Series"), state.series.size)
+                    StatRow(t("Événements sportifs"), state.sports.size)
+                }
             }
         }
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(10.dp))
 
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(Surface1.copy(alpha = 0.55f))
-                .padding(18.dp),
-        ) {
-            Text(t("Catalogue"), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(8.dp))
-            StatRow(t("Bouquets"), state.categories.size)
-            StatRow(t("Chaînes"), state.channels.size)
-            StatRow(t("Películas"), state.movies.size)
-            StatRow(t("Series"), state.series.size)
-            StatRow(t("Événements sportifs"), state.sports.size)
-        }
-
-        Spacer(Modifier.height(16.dp))
-
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(Surface1.copy(alpha = 0.55f))
-                .padding(18.dp),
-        ) {
-            Text(t("Langue"), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(10.dp))
-            LanguageChips()
-        }
-
-        Spacer(Modifier.height(16.dp))
-
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(Surface1.copy(alpha = 0.55f))
-                .padding(18.dp),
-        ) {
-            Text(t("Application"), color = AccentOrange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(8.dp))
-            Text("SirNiya_TV ${BuildConfig.VERSION_NAME}", color = Color.White, fontSize = 15.sp)
-            Text(t("Lecteur IPTV · Xtream, Stalker, M3U"), color = TextSoft, fontSize = 12.sp)
+        SettingsCard {
             if (state.demo) {
-                Spacer(Modifier.height(8.dp))
                 Text(
                     t("Mode démonstration : ajoutez un serveur dans Ajustes pour afficher vos chaînes."),
                     color = TextSoft,
-                    fontSize = 12.sp,
+                    fontSize = 11.sp,
                 )
+                Spacer(Modifier.height(8.dp))
             }
-            Spacer(Modifier.height(14.dp))
-            Button(
+            PillButton(
+                label = t("Mettre à jour l'application"),
                 onClick = onCheckUpdate,
-                modifier = Modifier.fillMaxWidth().tvFocusBorder(),
-            ) {
-                Text(t("Mettre à jour l'application"))
-            }
-            Spacer(Modifier.height(10.dp))
-            OutlinedButton(
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(8.dp))
+            PillButton(
+                label = t("Mettre à jour liste Serveur"),
                 onClick = {
-                    if (listBusy) return@OutlinedButton
+                    if (listBusy) return@PillButton
                     listBusy = true
                     listStatus = null
                     scope.launch {
@@ -193,75 +180,149 @@ fun SettingsScreen(
                         listBusy = false
                     }
                 },
+                modifier = Modifier.fillMaxWidth(),
                 enabled = !listBusy,
-                modifier = Modifier.fillMaxWidth().tvFocusBorder(),
-            ) {
-                if (listBusy) {
-                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                } else {
-                    Text(t("Mettre à jour liste Serveur"))
-                }
-            }
+                loading = listBusy,
+            )
             listStatus?.let {
                 Spacer(Modifier.height(8.dp))
                 Text(it, color = if (listOk) Color(0xFF7FD67F) else Color(0xFFFF6B6B), fontSize = 12.sp)
             }
-            Spacer(Modifier.height(10.dp))
-            OutlinedButton(
-                onClick = onOpenAbout,
-                modifier = Modifier.fillMaxWidth().tvFocusBorder(),
-            ) {
-                Text(t("À propos de SirNiya_TV"))
-            }
-            Spacer(Modifier.height(10.dp))
-            OutlinedButton(
-                onClick = onRequestExit,
-                modifier = Modifier.fillMaxWidth().tvFocusBorder(),
-            ) {
-                Text(t("Quitter l'application"), color = Color(0xFFFF2B2B))
-            }
         }
 
         state.message?.let {
-            Spacer(Modifier.height(14.dp))
-            Text(it, color = TextSoft, fontSize = 12.sp)
+            Spacer(Modifier.height(8.dp))
+            Text(it, color = TextSoft, fontSize = 11.sp)
         }
+    }
+}
+
+/** Carte de section commune aux Réglages (compacte pour tenir sur un écran). */
+@Composable
+private fun SettingsCard(content: @Composable () -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(Surface1.copy(alpha = 0.55f))
+            .padding(12.dp),
+    ) {
+        content()
     }
 }
 
 @Composable
 private fun StatRow(label: String, value: Int) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
-        Text(label, color = TextSoft, fontSize = 13.sp, modifier = Modifier.weight(1f))
+    Row(Modifier.fillMaxWidth().padding(vertical = 1.dp)) {
+        Text(label, color = TextSoft, fontSize = 12.sp, modifier = Modifier.weight(1f))
         Spacer(Modifier.width(8.dp))
-        Text(value.toString(), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        Text(value.toString(), color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
-/** Sélecteur de langue : chaque libellé est affiché dans sa propre langue. */
-@OptIn(ExperimentalLayoutApi::class)
+/** Sélecteur de langue : chaque libellé est affiché dans sa propre langue, sur une seule ligne. */
 @Composable
 private fun LanguageChips() {
     val context = LocalContext.current
     val current = I18n.lang.value
-    FlowRow(
+    Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Lang.entries.forEach { lang ->
             val on = lang == current
-            Text(
-                lang.nativeLabel,
-                color = if (on) Color.Black else Color.White,
-                fontSize = 13.sp,
-                fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
+            Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(18.dp))
+                    .weight(1f)
+                    .height(32.dp)
+                    .clip(RoundedCornerShape(16.dp))
                     .background(if (on) AccentOrange else Surface1)
-                    .tvFocusBorder(shape = RoundedCornerShape(18.dp))
-                    .clickable { I18n.set(context, lang) }
-                    .padding(horizontal = 16.dp, vertical = 9.dp),
+                    .tvFocusBorder(shape = RoundedCornerShape(16.dp))
+                    .clickable { I18n.set(context, lang) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    lang.nativeLabel,
+                    color = if (on) Color.Black else Color.White,
+                    fontSize = 12.sp,
+                    fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
+                    maxLines = 1,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                )
+            }
+        }
+    }
+}
+
+/** Sélecteur de thème : Signature / Cinema Night / Stadium Neon. */
+@Composable
+private fun ThemeChips() {
+    val context = LocalContext.current
+    val current = AppTheme.palette.value
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        AppPalette.entries.forEach { palette ->
+            val on = palette == current
+            val label = when (palette) {
+                AppPalette.SIGNATURE -> "Signature"
+                AppPalette.CINEMA_NIGHT -> "Cinema Night"
+                AppPalette.STADIUM_NEON -> "Stadium Neon"
+            }
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(32.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(if (on) AccentOrange else Surface1)
+                    .tvFocusBorder(shape = RoundedCornerShape(16.dp))
+                    .clickable { AppTheme.set(context, palette) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    label,
+                    color = if (on) Color.Black else Color.White,
+                    fontSize = 12.sp,
+                    fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
+                    maxLines = 1,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 6.dp),
+                )
+            }
+        }
+    }
+}
+
+/** Bouton style "chip" (comme les boutons Langue/Thème) : fond, pas de contour permanent. */
+@Composable
+private fun PillButton(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+) {
+    Box(
+        modifier = modifier
+            .height(36.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(Surface1)
+            .tvFocusBorder(shape = RoundedCornerShape(18.dp))
+            .clickable(enabled = enabled) { onClick() },
+        contentAlignment = Alignment.Center,
+    ) {
+        if (loading) {
+            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = AccentOrange)
+        } else {
+            Text(
+                label,
+                color = if (enabled) Color.White else TextSoft,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 14.dp),
             )
         }
     }

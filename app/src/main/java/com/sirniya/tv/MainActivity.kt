@@ -22,6 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sirniya.tv.ui.i18n.I18n
 import com.sirniya.tv.ui.nav.SirNiyaNavHost
 import com.sirniya.tv.ui.splash.SplashScreen
+import com.sirniya.tv.ui.theme.AppTheme
 import com.sirniya.tv.ui.theme.SirNiyaTheme
 import com.sirniya.tv.ui.update.UpdateDialog
 
@@ -66,6 +67,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         I18n.load(this)
+        AppTheme.load(this)
         enableEdgeToEdge()
         setContent {
             val lang = I18n.lang.value

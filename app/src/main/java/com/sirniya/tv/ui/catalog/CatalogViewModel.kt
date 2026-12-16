@@ -349,9 +349,13 @@ class CatalogViewModel(
             cats
         }
         val sports = buildSports(chans, catsWithOther)
-        val top = pickHeroChannel(chans, sports)
+        // La carte « EN DIRECT » de l'accueil reprend le premier match de
+        // l'écran Sport en direct : une seule source de données, donc toujours
+        // synchronisée avec ce que l'utilisateur voit dans cette interface.
+        val firstSport = sports.firstOrNull()
+        val top = firstSport?.channels?.firstOrNull() ?: pickHeroChannel(chans, sports)
         val epg = top?.let { provider.epg(it.id).getOrDefault(emptyList()) }.orEmpty()
-        val hero = buildHero(top, catsWithOther, epg)
+        val hero = if (firstSport != null) buildSportHero(firstSport, epg) else buildHero(top, catsWithOther, epg)
 
         _ui.update {
             it.copy(
@@ -393,6 +397,21 @@ class CatalogViewModel(
             imageUrl = top.logoUrl,
             isLive = true,
             epg = current,
+        )
+    }
+
+    /** Carte EN DIRECT de l'accueil : exactement le premier élément de « Sport en direct ». */
+    private fun buildSportHero(event: SportEvent, epg: List<EpgEntry>): HeroContent {
+        val channel = event.channels.firstOrNull()
+        val now = System.currentTimeMillis()
+        return HeroContent(
+            channel = channel,
+            title = if (event.away != null) "${event.home} vs ${event.away}" else event.home,
+            subtitle = event.league,
+            league = event.league,
+            imageUrl = channel?.logoUrl,
+            isLive = true,
+            epg = epg.firstOrNull { it.isLiveAt(now) },
         )
     }
 

@@ -124,16 +124,12 @@ fun AboutOverlay(
                         Modifier
                             .size(if (compact) 64.dp else 88.dp)
                             .clip(RoundedCornerShape(if (compact) 16.dp else 21.dp))
-                            .background(
-                                Brush.linearGradient(
-                                    listOf(Color(0xFFFFB347), Color(0xFFFF8A00), Color(0xFFD96B00)),
-                                ),
-                            ),
+                            .background(Color(0xFF00E676)),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            "CZ",
-                            color = Color(0xFF1A1206),
+                            "SN",
+                            color = Color.Black,
                             fontSize = if (compact) 24.sp else 32.sp,
                             fontWeight = FontWeight.Black,
                             letterSpacing = (-1).sp,

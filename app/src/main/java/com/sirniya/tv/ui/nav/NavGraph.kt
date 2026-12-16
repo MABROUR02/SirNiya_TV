@@ -128,7 +128,11 @@ fun SirNiyaNavHost(widthClass: WindowWidthSizeClass) {
             arguments = listOf(navArgument("id") { type = NavType.StringType }),
         ) { entry ->
             val id = entry.arguments?.getString("id")?.takeIf { it != "new" }
-            ServerEditScreen(serverId = id, onDone = { nav.popBackStack(Routes.SERVERS, false) })
+            ServerEditScreen(
+                serverId = id,
+                onDone = { nav.popBackStack(Routes.SERVERS, false) },
+                onScanQr = { nav.navigate(Routes.SERVERS_QR) },
+            )
         }
         composable(Routes.PLAYER) {
             PlayerScreen(onBack = { nav.popBackStack() })

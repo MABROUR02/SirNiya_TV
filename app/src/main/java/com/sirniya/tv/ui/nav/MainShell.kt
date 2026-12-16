@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -82,7 +83,6 @@ import com.sirniya.tv.ui.theme.NightBlack
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
 import com.sirniya.tv.ui.tv.TvScreen
-import com.sirniya.tv.ui.upcoming.UpcomingScreen
 import com.sirniya.tv.ui.vod.MovieDetailOverlay
 import com.sirniya.tv.ui.vod.SeriesDetailOverlay
 import com.sirniya.tv.ui.vod.VodScreen
@@ -113,7 +113,8 @@ fun MainShell(
     var showExitDialog by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
     val context = LocalContext.current
-    val selected = AppDestination.valueOf(selectedName)
+    // Tolérant aux états sauvegardés d'anciennes versions (ex. « Bientôt » supprimé).
+    val selected = AppDestination.entries.firstOrNull { it.name == selectedName } ?: AppDestination.HOME
     val compact = widthClass == WindowWidthSizeClass.Compact
 
     // Sur Android TV, aucun élément n'a le focus au démarrage : la télécommande
@@ -190,11 +191,6 @@ fun MainShell(
                 onToggleFavorite = vm::toggleFavorite,
             )
 
-            AppDestination.UPCOMING -> UpcomingScreen(
-                state = state,
-                onPlayChannel = onPlayChannel,
-            )
-
             AppDestination.VOD -> VodScreen(
                 state = state,
                 onPlayMovie = vm::openMovie,
@@ -220,7 +216,6 @@ fun MainShell(
                 onRefresh = vm::refresh,
                 onCheckUpdate = onCheckUpdates,
                 onOpenAbout = { showAbout = true },
-                onRequestExit = { showExitDialog = true },
             )
         }
     }
@@ -254,6 +249,7 @@ fun MainShell(
                 NavigationRailMenu(
                     selected = selected,
                     onSelect = select,
+                    onOpenAbout = { showAbout = true },
                     onExit = { showExitDialog = true },
                     startFocus = startFocus,
                 )
@@ -343,6 +339,7 @@ fun MainShell(
 private fun NavigationRailMenu(
     selected: AppDestination,
     onSelect: (AppDestination) -> Unit,
+    onOpenAbout: () -> Unit,
     onExit: () -> Unit,
     startFocus: FocusRequester? = null,
 ) {
@@ -355,7 +352,7 @@ private fun NavigationRailMenu(
     ) {
         Text(
             "SirNiya_TV",
-            color = AccentOrange,
+            color = Color(0xFF00E676),
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 8.dp, bottom = 18.dp),
@@ -374,18 +371,41 @@ private fun NavigationRailMenu(
             }
         }
         Spacer(Modifier.height(8.dp))
+        var aboutFocused by remember { mutableStateOf(false) }
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(10.dp))
+                .background(if (aboutFocused) FocusOrange.copy(alpha = 0.30f) else Surface1)
+                .tvFocusBorder(shape = RoundedCornerShape(10.dp))
+                .onFocusChanged { aboutFocused = it.isFocused }
+                .clickable(onClick = onOpenAbout)
+                .padding(horizontal = 12.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                Icons.Default.Info,
+                contentDescription = t("À propos"),
+                tint = if (aboutFocused) FocusOrange else TextSoft,
+            )
+            Spacer(Modifier.width(12.dp))
+            Text(
+                t("À propos"),
+                color = if (aboutFocused) FocusOrange else Color.White,
+                fontSize = 14.sp,
+                fontWeight = if (aboutFocused) FontWeight.Bold else FontWeight.Normal,
+                maxLines = 1,
+            )
+        }
+        Spacer(Modifier.height(8.dp))
         var exitFocused by remember { mutableStateOf(false) }
         val exitColor = Color(0xFFFF2B2B)
         Row(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(10.dp))
-                .background(if (exitFocused) exitColor.copy(alpha = 0.35f) else Color(0x33FF2B2B))
-                .border(
-                    width = if (exitFocused) 2.dp else 0.dp,
-                    color = exitColor,
-                    shape = RoundedCornerShape(10.dp),
-                )
+                .background(if (exitFocused) FocusOrange.copy(alpha = 0.30f) else Surface1)
+                .tvFocusBorder(shape = RoundedCornerShape(10.dp))
                 .onFocusChanged { exitFocused = it.isFocused }
                 .clickable(onClick = onExit)
                 .padding(horizontal = 12.dp, vertical = 11.dp),
@@ -407,8 +427,9 @@ private fun NavigationRailMenu(
         Spacer(Modifier.height(8.dp))
         Text(
             "v${BuildConfig.VERSION_NAME}",
-            color = TextSoft.copy(alpha = 0.6f),
-            fontSize = 11.sp,
+            color = Color(0xFF00E676),
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 8.dp),
         )
     }

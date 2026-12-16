@@ -6,18 +6,18 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyGridScope
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.itemsIndexed
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
@@ -52,9 +52,15 @@ import com.sirniya.tv.ui.theme.NightBlack
 import com.sirniya.tv.ui.theme.Surface1
 import com.sirniya.tv.ui.theme.TextSoft
 
+/** Nombre d'affiches par page : 4 colonnes × 2 lignes. */
+private const val PAGE_SIZE = 8
+private const val PAGE_COLUMNS = 4
+private const val PAGE_ROWS = 2
+
 /**
  * « A la carte » : catalogue VOD chargé **par catégorie** (et non en totalité)
  * pour éviter les OutOfMemoryError sur les gros serveurs.
+ * Les affiches sont paginées par 8 (2 lignes de 4) pour rester lisibles.
  */
 @Composable
 fun VodScreen(
@@ -67,6 +73,7 @@ fun VodScreen(
     onSelectSeriesCategory: (String) -> Unit,
 ) {
     var tab by rememberSaveable { mutableStateOf(0) }
+    var page by rememberSaveable { mutableStateOf(0) }
     var focusPosters by remember { mutableStateOf(false) }
     val categoryFocus = remember { FocusRequester() }
     val posterFocus = remember { FocusRequester() }
@@ -75,6 +82,9 @@ fun VodScreen(
         val cats = if (tab == 0) state.vodCategories else state.seriesCategories
         if (cats.isNotEmpty()) requestTvFocus(categoryFocus)
     }
+
+    // Nouvel onglet ou nouvelle catégorie : retour à la première page.
+    LaunchedEffect(tab, state.vodCategoryId, state.seriesCategoryId) { page = 0 }
 
     LaunchedEffect(tab, state.vodLoading, state.seriesLoading, state.movies, state.series, focusPosters) {
         if (!focusPosters) return@LaunchedEffect
@@ -125,49 +135,55 @@ fun VodScreen(
                         onSelectVodCategory(it)
                         focusPosters = true
                     })
-                    VodContent(
+                    PagedVodContent(
                         loading = state.vodLoading,
                         error = state.vodError,
-                        count = state.movies.size,
+                        items = state.movies,
                         emptyText = t("Aucun film dans cette catégorie."),
-                        firstItemModifier = Modifier.focusRequester(posterFocus),
-                    ) { firstItem ->
-                        itemsIndexed(state.movies, key = { _, m -> "m-" + m.id }) { index, movie ->
-                            TileCard(
-                                title = movie.title,
-                                subtitle = listOfNotNull(
-                                    movie.year,
-                                    movie.rating?.let { r -> "★ %.1f".format(r) },
-                                ).joinToString(" · ").ifBlank { null },
-                                imageUrl = movie.posterUrl,
-                                aspectRatio = 2f / 3f,
-                                modifier = Modifier.fillMaxWidth().then(if (index == 0) firstItem else Modifier),
-                                onClick = { onPlayMovie(movie) },
-                            )
-                        }
+                        page = page,
+                        onPage = {
+                            page = it
+                            focusPosters = true
+                        },
+                        firstItemFocus = posterFocus,
+                    ) { movie, modifier ->
+                        TileCard(
+                            title = movie.title,
+                            subtitle = listOfNotNull(
+                                movie.year,
+                                movie.rating?.let { r -> "★ %.1f".format(r) },
+                            ).joinToString(" · ").ifBlank { null },
+                            imageUrl = movie.posterUrl,
+                            aspectRatio = 2f / 3f,
+                            modifier = modifier,
+                            onClick = { onPlayMovie(movie) },
+                        )
                     }
                 } else {
                     CategoryStrip(state.seriesCategories, state.seriesCategoryId, categoryFocus, onSelect = {
                         onSelectSeriesCategory(it)
                         focusPosters = true
                     })
-                    VodContent(
+                    PagedVodContent(
                         loading = state.seriesLoading,
                         error = state.seriesError,
-                        count = state.series.size,
+                        items = state.series,
                         emptyText = t("Aucune série dans cette catégorie."),
-                        firstItemModifier = Modifier.focusRequester(posterFocus),
-                    ) { firstItem ->
-                        itemsIndexed(state.series, key = { _, s -> "s-" + s.id }) { index, serie ->
-                            TileCard(
-                                title = serie.title,
-                                subtitle = serie.year,
-                                imageUrl = serie.posterUrl,
-                                aspectRatio = 2f / 3f,
-                                modifier = Modifier.fillMaxWidth().then(if (index == 0) firstItem else Modifier),
-                                onClick = { onOpenSeries(serie) },
-                            )
-                        }
+                        page = page,
+                        onPage = {
+                            page = it
+                            focusPosters = true
+                        },
+                        firstItemFocus = posterFocus,
+                    ) { serie, modifier ->
+                        TileCard(
+                            title = serie.title,
+                            subtitle = serie.year,
+                            imageUrl = serie.posterUrl,
+                            aspectRatio = 2f / 3f,
+                            modifier = modifier,
+                            onClick = { onOpenSeries(serie) },
+                        )
                     }
                 }
             }
@@ -209,14 +225,20 @@ private fun CategoryStrip(
     }
 }
 
+/**
+ * Grille paginée 4 × 2 : chaque page affiche exactement [PAGE_SIZE] affiches
+ * (la dernière page peut en avoir moins) avec une barre de navigation.
+ */
 @Composable
-private fun VodContent(
+private fun <T> PagedVodContent(
     loading: Boolean,
     error: String?,
-    count: Int,
+    items: List<T>,
     emptyText: String,
-    firstItemModifier: Modifier = Modifier,
-    content: LazyGridScope.(Modifier) -> Unit,
+    page: Int,
+    onPage: (Int) -> Unit,
+    firstItemFocus: FocusRequester,
+    card: @Composable (item: T, modifier: Modifier) -> Unit,
 ) {
     Box(Modifier.fillMaxSize()) {
         when {
@@ -225,29 +247,93 @@ private fun VodContent(
                 modifier = Modifier.align(Alignment.Center),
             )
 
-            error != null && count == 0 -> Text(
+            error != null && items.isEmpty() -> Text(
                 tf("Impossible de charger cette catégorie :\n%s", error),
                 color = TextSoft,
                 fontSize = 13.sp,
                 modifier = Modifier.align(Alignment.Center).padding(24.dp),
             )
 
-            count == 0 -> Text(
+            items.isEmpty() -> Text(
                 emptyText,
                 color = TextSoft,
                 modifier = Modifier.align(Alignment.Center),
             )
 
-            else -> LazyVerticalGrid(
-                columns = GridCells.Adaptive(150.dp),
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 6.dp, bottom = 28.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                content(firstItemModifier)
+            else -> {
+                val pageCount = ((items.size + PAGE_SIZE - 1) / PAGE_SIZE).coerceAtLeast(1)
+                val current = page.coerceIn(0, pageCount - 1)
+                Column(
+                    Modifier
+                        .fillMaxSize()
+                        .padding(start = 24.dp, end = 24.dp, top = 6.dp, bottom = 14.dp),
+                ) {
+                    Column(
+                        Modifier.weight(1f).fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        repeat(PAGE_ROWS) { row ->
+                            Row(
+                                Modifier.weight(1f).fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                repeat(PAGE_COLUMNS) { col ->
+                                    val index = current * PAGE_SIZE + row * PAGE_COLUMNS + col
+                                    Box(
+                                        Modifier.weight(1f).fillMaxHeight(),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        if (index < items.size) {
+                                            card(
+                                                items[index],
+                                                Modifier
+                                                    .fillMaxHeight()
+                                                    .then(
+                                                        if (index == current * PAGE_SIZE) {
+                                                            Modifier.focusRequester(firstItemFocus)
+                                                        } else {
+                                                            Modifier
+                                                        },
+                                                    ),
+                                            )
+                                        } else {
+                                            Spacer(Modifier.fillMaxSize())
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    PaginationBar(current, pageCount, items.size, onPage)
+                }
             }
         }
     }
 }
 
+@Composable
+private fun PaginationBar(page: Int, pageCount: Int, total: Int, onPage: (Int) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        OutlinedButton(
+            onClick = { onPage(page - 1) },
+            enabled = page > 0,
+            modifier = Modifier.tvFocusBorder(),
+        ) { Text(t("‹ Page précédente"), fontSize = 13.sp) }
+
+        Text(tf("Page %d / %d", page + 1, pageCount), color = TextSoft, fontSize = 13.sp)
+
+        OutlinedButton(
+            onClick = { onPage(page + 1) },
+            enabled = page < pageCount - 1,
+            modifier = Modifier.tvFocusBorder(),
+        ) { Text(t("Page suivante ›"), fontSize = 13.sp) }
+
+        Spacer(Modifier.weight(1f))
+        Text(tf("%d titre(s)", total), color = TextSoft, fontSize = 12.sp)
+    }
+}

@@ -13,7 +13,7 @@ enum class Lang(
     EN("en", "English", false),
     ES("es", "Español", false),
     DE("de", "Deutsch", false),
-    AR("ar", "العربية", true);
+    AR("ar", "Arabe", true);
 
     companion object {
         fun fromCode(code: String?): Lang = entries.firstOrNull { it.code == code } ?: FR

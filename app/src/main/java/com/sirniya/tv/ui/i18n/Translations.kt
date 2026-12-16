@@ -37,6 +37,9 @@ internal val EN: Map<String, String> = mapOf(
     "Effacer" to "Clear",
     // Mises à jour
     "Mettre à jour l'application" to "Update app",
+    "Mettre à jour liste Serveur" to "Update server list",
+    "%d serveur(s) ajouté(s) depuis la liste en ligne." to "%d server(s) added from the online list.",
+    "Échec de la mise à jour de la liste : %s" to "Server list update failed: %s",
     "SirNiya_TV est déjà à jour." to "SirNiya_TV is already up to date.",
     "Impossible de vérifier les mises à jour. Réessayez plus tard." to
         "Unable to check for updates. Try again later.",
@@ -48,6 +51,11 @@ internal val EN: Map<String, String> = mapOf(
     "Televisión" to "Television",
     "Próximamente" to "Upcoming",
     "A la carte" to "On demand",
+    // Pagination
+    "‹ Page précédente" to "‹ Previous page",
+    "Page suivante ›" to "Next page ›",
+    "Page %d / %d" to "Page %d / %d",
+    "%d titre(s)" to "%d title(s)",
     "Favoris" to "Favorites",
     "Ajustes" to "Settings",
     "Deporte" to "Sports",
@@ -81,6 +89,7 @@ internal val EN: Map<String, String> = mapOf(
         "Demo mode: add a server in Settings to show your channels.",
     "Quitter l'application" to "Quit the app",
     "Langue" to "Language",
+    "Thème" to "Theme",
     "Langue de l'application" to "App language",
 
     // Inicio
@@ -138,6 +147,7 @@ internal val EN: Map<String, String> = mapOf(
     "%d épisode(s)" to "%d episode(s)",
 
     // About
+    "À propos" to "About",
     "À propos de SirNiya_TV" to "About SirNiya_TV",
     "Tout votre contenu IPTV, sur un seul écran." to "All your IPTV content on one screen.",
     "SirNiya_TV est un lecteur IPTV complet pour Android : regardez vos chaînes en direct, vos films et vos séries depuis un serveur Xtream, un portail Stalker ou une liste M3U. Retrouvez le sport en direct, le guide des programmes, vos favoris et les fiches détaillées avant lecture, avec une interface pensée pour la télécommande et disponible en français, anglais, espagnol, allemand et arabe." to
@@ -313,6 +323,9 @@ internal val ES: Map<String, String> = mapOf(
     "Effacer" to "Borrar",
     // Actualizaciones
     "Mettre à jour l'application" to "Actualizar la aplicación",
+    "Mettre à jour liste Serveur" to "Actualizar lista de servidores",
+    "%d serveur(s) ajouté(s) depuis la liste en ligne." to "%d servidor(es) añadido(s) desde la lista en línea.",
+    "Échec de la mise à jour de la liste : %s" to "Error al actualizar la lista: %s",
     "SirNiya_TV est déjà à jour." to "SirNiya_TV ya está actualizada.",
     "Impossible de vérifier les mises à jour. Réessayez plus tard." to
         "No se pudieron comprobar las actualizaciones. Inténtalo más tarde.",
@@ -324,6 +337,11 @@ internal val ES: Map<String, String> = mapOf(
     "Televisión" to "Televisión",
     "Próximamente" to "Próximamente",
     "A la carte" to "A la carta",
+    // Paginación
+    "‹ Page précédente" to "‹ Página anterior",
+    "Page suivante ›" to "Página siguiente ›",
+    "Page %d / %d" to "Página %d / %d",
+    "%d titre(s)" to "%d título(s)",
     "Favoris" to "Favoritos",
     "Ajustes" to "Ajustes",
     "Deporte" to "Deporte",
@@ -355,6 +373,7 @@ internal val ES: Map<String, String> = mapOf(
         "Modo demo: añade un servidor en Ajustes para mostrar tus canales.",
     "Quitter l'application" to "Salir de la aplicación",
     "Langue" to "Idioma",
+    "Thème" to "Tema",
     "Langue de l'application" to "Idioma de la aplicación",
 
     "Aucun programme en direct pour le moment." to "No hay ningún programa en directo por el momento.",
@@ -406,6 +425,7 @@ internal val ES: Map<String, String> = mapOf(
     "%d épisode(s)" to "%d episodio(s)",
 
     // Acerca de
+    "À propos" to "Acerca de",
     "À propos de SirNiya_TV" to "Acerca de SirNiya_TV",
     "Tout votre contenu IPTV, sur un seul écran." to "Todo tu contenido IPTV en una sola pantalla.",
     "SirNiya_TV est un lecteur IPTV complet pour Android : regardez vos chaînes en direct, vos films et vos séries depuis un serveur Xtream, un portail Stalker ou une liste M3U. Retrouvez le sport en direct, le guide des programmes, vos favoris et les fiches détaillées avant lecture, avec une interface pensée pour la télécommande et disponible en français, anglais, espagnol, allemand et arabe." to
@@ -579,6 +599,9 @@ internal val AR: Map<String, String> = mapOf(
     "Échec de la récupération : %s" to "فشل الاستعادة: %s",
     // التحديثات
     "Mettre à jour l'application" to "تحديث التطبيق",
+    "Mettre à jour liste Serveur" to "تحديث قائمة الخوادم",
+    "%d serveur(s) ajouté(s) depuis la liste en ligne." to "تمت إضافة %d خادم(خوادم) من القائمة عبر الإنترنت.",
+    "Échec de la mise à jour de la liste : %s" to "فشل تحديث القائمة: %s",
     "SirNiya_TV est déjà à jour." to "SirNiya_TV محدث بالفعل.",
     "Impossible de vérifier les mises à jour. Réessayez plus tard." to
         "تعذر التحقق من التحديثات. أعد المحاولة لاحقًا.",
@@ -590,6 +613,11 @@ internal val AR: Map<String, String> = mapOf(
     "Televisión" to "التلفزيون",
     "Próximamente" to "قريباً",
     "A la carte" to "حسب الطلب",
+    // ترقيم الصفحات
+    "‹ Page précédente" to "‹ الصفحة السابقة",
+    "Page suivante ›" to "الصفحة التالية ›",
+    "Page %d / %d" to "الصفحة %d / %d",
+    "%d titre(s)" to "%d عنوان",
     "Favoris" to "المفضلة",
     "Ajustes" to "الإعدادات",
     "Deporte" to "رياضة",
@@ -621,6 +649,7 @@ internal val AR: Map<String, String> = mapOf(
         "وضع العرض: أضف خادماً في الإعدادات لعرض قنواتك.",
     "Quitter l'application" to "الخروج من التطبيق",
     "Langue" to "اللغة",
+    "Thème" to "السمة",
     "Langue de l'application" to "لغة التطبيق",
 
     "Aucun programme en direct pour le moment." to "لا يوجد برنامج مباشر حالياً.",
@@ -672,6 +701,7 @@ internal val AR: Map<String, String> = mapOf(
     "%d épisode(s)" to "%d حلقة",
 
     // حول التطبيق
+    "À propos" to "حول",
     "À propos de SirNiya_TV" to "حول SirNiya_TV",
     "Tout votre contenu IPTV, sur un seul écran." to "كل محتوى IPTV الخاص بك على شاشة واحدة.",
     "SirNiya_TV est un lecteur IPTV complet pour Android : regardez vos chaînes en direct, vos films et vos séries depuis un serveur Xtream, un portail Stalker ou une liste M3U. Retrouvez le sport en direct, le guide des programmes, vos favoris et les fiches détaillées avant lecture, avec une interface pensée pour la télécommande et disponible en français, anglais, espagnol, allemand et arabe." to
@@ -831,6 +861,9 @@ internal val DE: Map<String, String> = mapOf(
     "Effacer" to "Löschen",
     // Updates
     "Mettre à jour l'application" to "App aktualisieren",
+    "Mettre à jour liste Serveur" to "Serverliste aktualisieren",
+    "%d serveur(s) ajouté(s) depuis la liste en ligne." to "%d Server aus der Online-Liste hinzugefügt.",
+    "Échec de la mise à jour de la liste : %s" to "Aktualisierung der Liste fehlgeschlagen: %s",
     "SirNiya_TV est déjà à jour." to "SirNiya_TV ist bereits aktuell.",
     "Impossible de vérifier les mises à jour. Réessayez plus tard." to
         "Updates konnten nicht geprüft werden. Versuche es später erneut.",
@@ -842,6 +875,11 @@ internal val DE: Map<String, String> = mapOf(
     "Televisión" to "Fernsehen",
     "Próximamente" to "Demnächst",
     "A la carte" to "Auf Abruf",
+    // Seitenumbruch
+    "‹ Page précédente" to "‹ Vorherige Seite",
+    "Page suivante ›" to "Nächste Seite ›",
+    "Page %d / %d" to "Seite %d / %d",
+    "%d titre(s)" to "%d Titel",
     "Favoris" to "Favoriten",
     "Ajustes" to "Einstellungen",
     "Deporte" to "Sport",
@@ -875,6 +913,7 @@ internal val DE: Map<String, String> = mapOf(
         "Demo-Modus: Fügen Sie in den Einstellungen einen Server hinzu, um Ihre Sender anzuzeigen.",
     "Quitter l'application" to "App beenden",
     "Langue" to "Sprache",
+    "Thème" to "Thema",
     "Langue de l'application" to "App-Sprache",
 
     // Start
@@ -932,6 +971,7 @@ internal val DE: Map<String, String> = mapOf(
     "%d épisode(s)" to "%d Episode(n)",
 
     // Über SirNiya_TV
+    "À propos" to "Über",
     "À propos de SirNiya_TV" to "Über SirNiya_TV",
     "Tout votre contenu IPTV, sur un seul écran." to "Alle Ihre IPTV-Inhalte auf einem Bildschirm.",
     "SirNiya_TV est un lecteur IPTV complet pour Android : regardez vos chaînes en direct, vos films et vos séries depuis un serveur Xtream, un portail Stalker ou une liste M3U. Retrouvez le sport en direct, le guide des programmes, vos favoris et les fiches détaillées avant lecture, avec une interface pensée pour la télécommande et disponible en français, anglais, espagnol, allemand et arabe." to
