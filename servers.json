@@ -1,417 +1,415 @@
 {
   "_help": "Liste de serveurs diffusée aux applications SirNiya_TV. 'all' s'applique à toutes les boxes. 'targets' associe un numéro de série ou un Android ID à une liste réservée à cette box.",
-  "all": [],
-  "targets": {
-    "A7654D4D00035389": [
-      {
-        "type": "stalker",
-        "id": "6f8a459c-ace8-425b-8650-d2655decfb61",
-        "name": "abct",
-        "enabled": true,
-        "portalUrl": "http://pro.abct.shop:80/c/",
-        "macAddress": "00:1A:79:80:b8:ac"
-      },
-      {
-        "type": "stalker",
-        "id": "b670bc06-51a0-468a-bdd1-d5778b9b385d",
-        "name": "abct3",
-        "enabled": true,
-        "portalUrl": "http://pro.abct.shop:80/c/",
-        "macAddress": "00:1A:79:80:b8:ac"
-      },
-      {
-        "type": "stalker",
-        "id": "bd3b4e89-04a6-404e-8703-d7f83b50300b",
-        "name": "abct1",
-        "enabled": true,
-        "portalUrl": "http://pro.abct.shop:80/c/",
-        "macAddress": "00:1A:79:db:c2:18"
-      },
-      {
-        "type": "stalker",
-        "id": "921c621f-e0c0-43b3-ae1f-979da07465e0",
-        "name": "tiger",
-        "enabled": true,
-        "portalUrl": "http://mag.tiger-ott.net:80/c/",
-        "macAddress": "00:1A:79:C5:35:18"
-      },
-      {
-        "type": "stalker",
-        "id": "532e3b9e-1546-4c34-9c5c-730ec6786a33",
-        "name": "albatros56",
-        "enabled": true,
-        "portalUrl": "http://albatros56.xyz:8080/c/",
-        "macAddress": "00:1A:79:13:51:25"
-      },
-      {
-        "type": "stalker",
-        "id": "4db641c0-44a3-43df-9146-c1a1280253b9",
-        "name": "pajdas",
-        "enabled": true,
-        "portalUrl": "http://pajdas.com:80/c/",
-        "macAddress": "00:1A:79:B6:CA:90"
-      },
-      {
-        "type": "stalker",
-        "id": "3066effd-c283-47e0-bf5a-19c2218a084f",
-        "name": "forever",
-        "enabled": true,
-        "portalUrl": "http://forever.tvott.net/c/",
-        "macAddress": "00:1A:79:FB:68:3A"
-      },
-      {
-        "type": "m3u",
-        "id": "786b3096-b4b2-4d27-ae87-686abc778ae2",
-        "name": "45.12",
-        "enabled": true,
-        "url": "http://45.12.1.106/get.php?username=KEVINJIME53&password=XKDVW&type=m3u_plus&output=ts"
-      },
-      {
-        "type": "m3u",
-        "id": "4b65a810-e470-48bb-9756-d167571760fd",
-        "name": "vtlcj3",
-        "enabled": true,
-        "url": "http://vtlcj3.2m2h.im/get.php?username=cafe150&password=5698075523&type=m3u"
-      },
-      {
-        "type": "m3u",
-        "id": "bd873251-03fb-4fd3-84f0-12184d966b06",
-        "name": "paketler",
-        "enabled": true,
-        "url": "http://paketlerburda.com:8080/get.php?username=115palvin&password=c6emMY9&type=m3u"
-      },
-      {
-        "type": "m3u",
-        "id": "cd3c1296-8731-4f2a-b927-8ae14dfdb923",
-        "name": "tgdns4k",
-        "enabled": true,
-        "url": "http://tgdns4k.com:8080/get.php?username=36071627029194&password=36942009994618&type=m3u"
-      },
-      {
-        "type": "m3u",
-        "id": "df93c378-4815-49ff-9f65-ab6bed364220",
-        "name": "powerpit",
-        "enabled": true,
-        "url": "http://powerpit.live:8080/get.php?username=OGkrc33&password=aX1S2SD&type=m3u_plus&output=ts"
-      },
-      {
-        "type": "m3u",
-        "id": "22dca50d-8f6a-48d4-a8f9-9c5e4172e117",
-        "name": "drm.mhb25",
-        "enabled": true,
-        "url": "http://drm.mhb25.clik:80/get.php?username=Tarik_931507&password=yZsJ88Id&type=m3u_plus"
-      },
-      {
-        "type": "m3u",
-        "id": "07c682f2-df2c-449e-9cb8-f9865904634f",
-        "name": "sansat",
-        "enabled": true,
-        "url": "http://sansat.cc:88/get.php?username=XSMCXDYPMM&password=ME1ETFQVPB&type=m3u_plus"
-      },
-      {
-        "type": "m3u",
-        "id": "ff45957f-b8d0-492d-91d6-7a1c826c389b",
-        "name": "sansat1",
-        "enabled": true,
-        "url": "http://sansat.cc:88/get.php?username=4000989763434&password=PCQZ9YQNYX&type=m3u_plus"
-      },
-      {
-        "type": "m3u",
-        "id": "4f9c4ab4-a13e-4173-a88a-8623c795f9b1",
-        "name": "atrupo4k",
-        "enabled": true,
-        "url": "http://atrupo4k.com:80/get.php?username=SamirAmiYounesAZIM&password=iG6l7U5diKPsSal&type=m3u"
-      },
-      {
-        "type": "m3u",
-        "id": "b4ef6920-ba7e-4460-90b0-516e12f4cdfc",
-        "name": "dz01",
-        "enabled": true,
-        "url": "http://dz01.nxtbox.de/get.php?username=GBErdemsarikaya&password=gFYMwcs&type=m3u"
-      },
-      {
-        "type": "m3u",
-        "id": "2687ce24-7858-462c-b649-f6af70954fa9",
-        "name": "tvappapk",
-        "enabled": true,
-        "url": "http://tvappapk@smartxbox.xyz:8080/get.php?username=@Gurbuz&password=Gogonowak&type=m3u"
-      },
-      {
-        "type": "m3u",
-        "id": "ddfe670f-6213-4172-8497-c606e7fef2c6",
-        "name": "nexon",
-        "enabled": true,
-        "url": "http://iota.proxy-pass.xyz:80/get.php?username=Gazelie2027&password=j4rdg2yohi&type=m3u_plus&output=mpegts"
-      },
-      {
-        "type": "m3u",
-        "id": "c204a477-d3cf-473d-9eb4-56d1ee4fd810",
-        "name": "nexon1",
-        "enabled": true,
-        "url": "http://nexon-tv.org:80/get.php?username=Ndinga2026&password=eavsufbira&type=m3u_plus&output=mpegts"
-      },
-      {
-        "type": "m3u",
-        "id": "cc694964-3832-441a-9ec9-6bdcfe54fa34",
-        "name": "nexon2",
-        "enabled": true,
-        "url": "http://theta.nexon-cdn.vip:80/get.php?username=Freddyfamily&password=ci17nbbzxm&type=m3u_plus&output=mpegts"
-      },
-      {
-        "type": "stalker",
-        "id": "4d389f1a-e1f4-40cd-a4d4-32d0798cec2e",
-        "name": "smart",
-        "enabled": true,
-        "portalUrl": "http://smart-oott.xyz:80/c/",
-        "macAddress": "00:1A:79:00:00:77"
-      },
-      {
-        "type": "stalker",
-        "id": "08b1fdb2-36a4-42da-96a4-b7e339bc3688",
-        "name": "smart (2)",
-        "enabled": true,
-        "portalUrl": "http://smart-oott.xyz:80/c/",
-        "macAddress": "00:1A:79:13:98:1D"
-      },
-      {
-        "type": "stalker",
-        "id": "898e99e9-bf9c-40fe-a884-e48316b35f02",
-        "name": "204",
-        "enabled": true,
-        "portalUrl": "http://204.52.191.254:80/c/",
-        "macAddress": "00:1A:79:C8:0B:B2"
-      },
-      {
-        "type": "stalker",
-        "id": "951aa234-ee48-4dd5-8c95-0c36f52eff86",
-        "name": "smootvone",
-        "enabled": true,
-        "portalUrl": "http://line.smootvone.vip/c/",
-        "macAddress": "00:1A:79:BA:00:64"
-      },
-      {
-        "type": "m3u",
-        "id": "0042aa26-4266-4671-89fa-d1d737a26614",
-        "name": "zeta",
-        "enabled": true,
-        "url": "http://zeta.proxy-pass.xyz:80/get.php?username=saidmadrid25&password=mgnrbyd9bk&type=m3u_plus&output=mpegts"
-      },
-      {
-        "type": "m3u",
-        "id": "77c3c03f-9ce3-4858-b56c-db79ae92d27a",
-        "name": "cloudf",
-        "enabled": true,
-        "url": "http://Iota.cloudf-nexon.xyz:80/get.php?username=saidmadrid25&password=mgnrbyd9bk&type=m3u_plus&output=mpegts"
-      },
-      {
-        "type": "m3u",
-        "id": "a458afa4-39fc-419a-a875-e05109826be0",
-        "name": "iota",
-        "enabled": true,
-        "url": "http://iota.proxy-pass.xyz:80/get.php?username=ILYASBARCE&password=6e76qltpok&type=m3u_plus&output=mpegts"
-      },
-      {
-        "type": "stalker",
-        "id": "0e958c8f-a7da-45b2-9f9b-6c76871ff0a7",
-        "name": "cr73ott",
-        "enabled": true,
-        "portalUrl": "http://cr73ott.xyz:80/c/",
-        "macAddress": "00:1A:79:B6:48:FC"
-      },
-      {
-        "type": "stalker",
-        "id": "b0bfb05d-3d1d-47bf-9934-e959657a3997",
-        "name": "mdmfista",
-        "enabled": true,
-        "portalUrl": "http://me.mdmfista.com:80/c/",
-        "macAddress": "00:1B:79:45:32:EF"
-      },
-      {
-        "type": "stalker",
-        "id": "e4ee80b8-e2be-42f0-a4c7-1ea531367435",
-        "name": "line.tivi",
-        "enabled": true,
-        "portalUrl": "http://line.tivi-ott.net/c/",
-        "macAddress": "00:1B:79:36:26:AC"
-      },
-      {
-        "type": "stalker",
-        "id": "1711ad88-26e6-47fb-83cd-2fc813a63112",
-        "name": "cano4k",
-        "enabled": true,
-        "portalUrl": "http://cano4k.xyz:8080/c/c/",
-        "macAddress": "00:1A:79:14:6B:A2"
-      },
-      {
-        "type": "stalker",
-        "id": "f3b7418e-7dd7-4fa5-945b-a0cfaf4c9d09",
-        "name": "enomaxtv",
-        "enabled": true,
-        "portalUrl": "http://enomaxtv.xyz:8080/c/",
-        "macAddress": "00:1A:79:08:E8:B5"
-      },
-      {
-        "type": "m3u",
-        "id": "199bfe09-5595-4d10-8d7b-2a00c9d4a69d",
-        "name": "delta.nexon",
-        "enabled": true,
-        "url": "http://delta.proxy-pass.xyz:80/get.php?username=christ2026&password=agfnqnpp5q&type=m3u_plus&output=mpegts"
-      },
-      {
-        "type": "m3u",
-        "id": "5caa4ba2-459b-416a-989b-dbf6dca48c6a",
-        "name": "nexon-tv",
-        "enabled": true,
-        "url": "http://nexon-tv.org:80/get.php?username=wd81xtou9f&password=6qks4g3b8u&type=m3u_plus&output=mpegts"
-      },
-      {
-        "type": "m3u",
-        "id": "1e129764-474d-4b3a-ad63-26f1402d24a8",
-        "name": "nexon-tv.1",
-        "enabled": true,
-        "url": "http://nexon-tv.org:80/get.php?username=wd81xtou9f&password=6qks4g3b8u&type=m3u_plus&output=mpegts"
-      },
-      {
-        "type": "m3u",
-        "id": "1b61a519-cba5-4439-9af1-70289d261040",
-        "name": "nexontv",
-        "enabled": true,
-        "url": "http://nexon-tv.org:80/get.php?username=Ndinga2026&password=eavsufbira&type=m3u_plus&output=mpegts"
-      },
-      {
-        "type": "stalker",
-        "id": "d2205c4f-72c6-4b8d-9cb1-1124b7af94ed",
-        "name": "fluxviptrx",
-        "enabled": true,
-        "portalUrl": "http://fluxviptrx.re:80/c/",
-        "macAddress": "00:1A:79:AB:5F:59"
-      },
-      {
-        "type": "stalker",
-        "id": "1952ffcf-be2e-4193-830f-b0b1fa18800d",
-        "name": "enomaxtv.xyz",
-        "enabled": true,
-        "portalUrl": "http://enomaxtv.xyz:8080/c/",
-        "macAddress": "00:1A:79:4D:04:D3"
-      },
-      {
-        "type": "m3u",
-        "id": "bf0b0285-d477-4ee1-9ad5-85147f4ee0d8",
-        "name": "sanstv",
-        "enabled": true,
-        "url": "http://sanstv.com:80/get.php?username=3evCrvvkFiTuhZE&password=JCOGFVZJDW&output=ts&type=m3u_plus"
-      },
-      {
-        "type": "stalker",
-        "id": "ed06e3cd-6e9c-4a7b-9dd0-746471fd9a84",
-        "name": "viip",
-        "enabled": true,
-        "portalUrl": "http://viip.z1xc.xyz:8080/c/",
-        "macAddress": "00:1A:79:08:4D:EE"
-      },
-      {
-        "type": "xtream",
-        "id": "df064982-3f9f-4ce4-a598-382a2f28c717",
-        "name": "goodiptv",
-        "enabled": true,
-        "host": "http://goodiptv.cc",
-        "username": "hu0311455",
-        "password": "HJQtqcf@@EvF",
-        "output": "ts"
-      },
-      {
-        "type": "m3u",
-        "id": "f57e6593-dac4-4037-8dcb-fcc3abdbb0b0",
-        "name": "golden4k",
-        "enabled": true,
-        "url": "http://golden4k.com:80/get.php?username=12737066C7F4&password=AFC323181A0F&type=m3u_plus&output=m3u8"
-      },
-      {
-        "type": "m3u",
-        "id": "7e309434-741b-44b5-9b89-f6c5c2cab2fa",
-        "name": "golden4k (2)",
-        "enabled": true,
-        "url": "http://golden4k.com:80/get.php?username=SMXNUK3E4BYPU4X&password=Tfidxfx4ZE&type=m3u_plus&output=m3u8"
-      },
-      {
-        "type": "m3u",
-        "id": "84af3a3a-aaf1-4731-808f-8ff2c2efdb1d",
-        "name": "superjs31",
-        "enabled": true,
-        "url": "http://superjs31.xyz:80/get.php?username=XCM4L4C&password=J98PVS1&type=m3u_plus&output=m3u8"
-      },
-      {
-        "type": "m3u",
-        "id": "3b55bf2d-de41-4773-acb6-a83b6b9cca5c",
-        "name": "abidtech",
-        "enabled": true,
-        "url": "http://abidtech.org/get.php?username=U20YXGB&password=JX9K637&type=m3u_plus&output=m3u8"
-      },
-      {
-        "type": "m3u",
-        "id": "1a1f8e27-bcbc-4d02-a2ed-2fdcf4477477",
-        "name": "hibgoldtv78",
-        "enabled": true,
-        "url": "http://hibgoldtv78.xyz/get.php?username=1PY7JWYD8KFN6S7&password=ZKp5IpMxvh&type=m3u_plus"
-      },
-      {
-        "type": "m3u",
-        "id": "d3185e38-470f-4058-8658-133e0a89fe26",
-        "name": "maevabox",
-        "enabled": true,
-        "url": "http://maevabox.org:80/get.php?username=HADJI23106&password=V5BGE7T&type=m3u_plus"
-      },
-      {
-        "type": "stalker",
-        "id": "3a42a6a1-f980-4d69-9575-2b048f76a161",
-        "name": "iptv",
-        "enabled": true,
-        "portalUrl": "http://iptv.com.123tv.to:8080/c/",
-        "macAddress": "00:1A:79:CA:1F:25"
-      },
-      {
-        "type": "stalker",
-        "id": "23e4f1f7-ad00-4045-9987-6fc0eede4a40",
-        "name": "mardintv0",
-        "enabled": true,
-        "portalUrl": "http://mardintv0.com:8080/c/",
-        "macAddress": "00:1A:79:07:BB:04"
-      },
-      {
-        "type": "m3u",
-        "id": "427a03d8-61cb-47b7-91da-2d86fcf27b1b",
-        "name": "best-8k.org:80",
-        "enabled": true,
-        "url": "http://best-8k.org:80/get.php?username=abbas.hussain&password=2z2n4fksqg&type=m3u_plus&output=ts"
-      },
-      {
-        "type": "m3u",
-        "id": "6b5c53d7-1be1-4393-ac4b-fefa3302d852",
-        "name": "flashvpn.vip:8080",
-        "enabled": true,
-        "url": "http://flashvpn.vip:8080/get.php?username=01009806369&password=01029015965&type=m3u_plus&output=ts"
-      },
-      {
-        "type": "m3u",
-        "id": "cb331b61-fb01-458c-99cd-2af54f79c38f",
-        "name": "31.43.191.125:8080",
-        "enabled": true,
-        "url": "http://31.43.191.125:8080/get.php?username=vip9551778512123&password=11aabac9e0a4&type=m3u_plus&output=ts"
-      },
-      {
-        "type": "m3u",
-        "id": "e0886dd1-12d1-4182-8d24-43c80be5eb66",
-        "name": "31.43.191.125:8080 (2)",
-        "enabled": true,
-        "url": "http://31.43.191.125:8080/get.php?username=vip9781785523997&password=cf645f65dca1&type=m3u_plus&output=ts"
-      },
-      {
-        "type": "m3u",
-        "id": "cb331b61-fb01-458c-99cd-2af54f79c38f",
-        "name": "legendott",
-        "enabled": true,
-        "url": "http://legendott.com:8080/get.php?username=17380068421664&password=30927210962361&type=m3u"
-      }
-    ]
-  }
+  "all": [
+    {
+      "type": "stalker",
+      "id": "6f8a459c-ace8-425b-8650-d2655decfb61",
+      "name": "abct",
+      "enabled": true,
+      "portalUrl": "http://pro.abct.shop:80/c/",
+      "macAddress": "00:1A:79:80:b8:ac"
+    },
+    {
+      "type": "stalker",
+      "id": "b670bc06-51a0-468a-bdd1-d5778b9b385d",
+      "name": "abct3",
+      "enabled": true,
+      "portalUrl": "http://pro.abct.shop:80/c/",
+      "macAddress": "00:1A:79:80:b8:ac"
+    },
+    {
+      "type": "stalker",
+      "id": "bd3b4e89-04a6-404e-8703-d7f83b50300b",
+      "name": "abct1",
+      "enabled": true,
+      "portalUrl": "http://pro.abct.shop:80/c/",
+      "macAddress": "00:1A:79:db:c2:18"
+    },
+    {
+      "type": "stalker",
+      "id": "921c621f-e0c0-43b3-ae1f-979da07465e0",
+      "name": "tiger",
+      "enabled": true,
+      "portalUrl": "http://mag.tiger-ott.net:80/c/",
+      "macAddress": "00:1A:79:C5:35:18"
+    },
+    {
+      "type": "stalker",
+      "id": "532e3b9e-1546-4c34-9c5c-730ec6786a33",
+      "name": "albatros56",
+      "enabled": true,
+      "portalUrl": "http://albatros56.xyz:8080/c/",
+      "macAddress": "00:1A:79:13:51:25"
+    },
+    {
+      "type": "stalker",
+      "id": "4db641c0-44a3-43df-9146-c1a1280253b9",
+      "name": "pajdas",
+      "enabled": true,
+      "portalUrl": "http://pajdas.com:80/c/",
+      "macAddress": "00:1A:79:B6:CA:90"
+    },
+    {
+      "type": "stalker",
+      "id": "3066effd-c283-47e0-bf5a-19c2218a084f",
+      "name": "forever",
+      "enabled": true,
+      "portalUrl": "http://forever.tvott.net/c/",
+      "macAddress": "00:1A:79:FB:68:3A"
+    },
+    {
+      "type": "m3u",
+      "id": "786b3096-b4b2-4d27-ae87-686abc778ae2",
+      "name": "45.12",
+      "enabled": true,
+      "url": "http://45.12.1.106/get.php?username=KEVINJIME53&password=XKDVW&type=m3u_plus&output=ts"
+    },
+    {
+      "type": "m3u",
+      "id": "4b65a810-e470-48bb-9756-d167571760fd",
+      "name": "vtlcj3",
+      "enabled": true,
+      "url": "http://vtlcj3.2m2h.im/get.php?username=cafe150&password=5698075523&type=m3u"
+    },
+    {
+      "type": "m3u",
+      "id": "bd873251-03fb-4fd3-84f0-12184d966b06",
+      "name": "paketler",
+      "enabled": true,
+      "url": "http://paketlerburda.com:8080/get.php?username=115palvin&password=c6emMY9&type=m3u"
+    },
+    {
+      "type": "m3u",
+      "id": "cd3c1296-8731-4f2a-b927-8ae14dfdb923",
+      "name": "tgdns4k",
+      "enabled": true,
+      "url": "http://tgdns4k.com:8080/get.php?username=36071627029194&password=36942009994618&type=m3u"
+    },
+    {
+      "type": "m3u",
+      "id": "df93c378-4815-49ff-9f65-ab6bed364220",
+      "name": "powerpit",
+      "enabled": true,
+      "url": "http://powerpit.live:8080/get.php?username=OGkrc33&password=aX1S2SD&type=m3u_plus&output=ts"
+    },
+    {
+      "type": "m3u",
+      "id": "22dca50d-8f6a-48d4-a8f9-9c5e4172e117",
+      "name": "drm.mhb25",
+      "enabled": true,
+      "url": "http://drm.mhb25.clik:80/get.php?username=Tarik_931507&password=yZsJ88Id&type=m3u_plus"
+    },
+    {
+      "type": "m3u",
+      "id": "07c682f2-df2c-449e-9cb8-f9865904634f",
+      "name": "sansat",
+      "enabled": true,
+      "url": "http://sansat.cc:88/get.php?username=XSMCXDYPMM&password=ME1ETFQVPB&type=m3u_plus"
+    },
+    {
+      "type": "m3u",
+      "id": "ff45957f-b8d0-492d-91d6-7a1c826c389b",
+      "name": "sansat1",
+      "enabled": true,
+      "url": "http://sansat.cc:88/get.php?username=4000989763434&password=PCQZ9YQNYX&type=m3u_plus"
+    },
+    {
+      "type": "m3u",
+      "id": "4f9c4ab4-a13e-4173-a88a-8623c795f9b1",
+      "name": "atrupo4k",
+      "enabled": true,
+      "url": "http://atrupo4k.com:80/get.php?username=SamirAmiYounesAZIM&password=iG6l7U5diKPsSal&type=m3u"
+    },
+    {
+      "type": "m3u",
+      "id": "b4ef6920-ba7e-4460-90b0-516e12f4cdfc",
+      "name": "dz01",
+      "enabled": true,
+      "url": "http://dz01.nxtbox.de/get.php?username=GBErdemsarikaya&password=gFYMwcs&type=m3u"
+    },
+    {
+      "type": "m3u",
+      "id": "2687ce24-7858-462c-b649-f6af70954fa9",
+      "name": "tvappapk",
+      "enabled": true,
+      "url": "http://tvappapk@smartxbox.xyz:8080/get.php?username=@Gurbuz&password=Gogonowak&type=m3u"
+    },
+    {
+      "type": "m3u",
+      "id": "ddfe670f-6213-4172-8497-c606e7fef2c6",
+      "name": "nexon",
+      "enabled": true,
+      "url": "http://iota.proxy-pass.xyz:80/get.php?username=Gazelie2027&password=j4rdg2yohi&type=m3u_plus&output=mpegts"
+    },
+    {
+      "type": "m3u",
+      "id": "c204a477-d3cf-473d-9eb4-56d1ee4fd810",
+      "name": "nexon1",
+      "enabled": true,
+      "url": "http://nexon-tv.org:80/get.php?username=Ndinga2026&password=eavsufbira&type=m3u_plus&output=mpegts"
+    },
+    {
+      "type": "m3u",
+      "id": "cc694964-3832-441a-9ec9-6bdcfe54fa34",
+      "name": "nexon2",
+      "enabled": true,
+      "url": "http://theta.nexon-cdn.vip:80/get.php?username=Freddyfamily&password=ci17nbbzxm&type=m3u_plus&output=mpegts"
+    },
+    {
+      "type": "stalker",
+      "id": "4d389f1a-e1f4-40cd-a4d4-32d0798cec2e",
+      "name": "smart",
+      "enabled": true,
+      "portalUrl": "http://smart-oott.xyz:80/c/",
+      "macAddress": "00:1A:79:00:00:77"
+    },
+    {
+      "type": "stalker",
+      "id": "08b1fdb2-36a4-42da-96a4-b7e339bc3688",
+      "name": "smart (2)",
+      "enabled": true,
+      "portalUrl": "http://smart-oott.xyz:80/c/",
+      "macAddress": "00:1A:79:13:98:1D"
+    },
+    {
+      "type": "stalker",
+      "id": "898e99e9-bf9c-40fe-a884-e48316b35f02",
+      "name": "204",
+      "enabled": true,
+      "portalUrl": "http://204.52.191.254:80/c/",
+      "macAddress": "00:1A:79:C8:0B:B2"
+    },
+    {
+      "type": "stalker",
+      "id": "951aa234-ee48-4dd5-8c95-0c36f52eff86",
+      "name": "smootvone",
+      "enabled": true,
+      "portalUrl": "http://line.smootvone.vip/c/",
+      "macAddress": "00:1A:79:BA:00:64"
+    },
+    {
+      "type": "m3u",
+      "id": "0042aa26-4266-4671-89fa-d1d737a26614",
+      "name": "zeta",
+      "enabled": true,
+      "url": "http://zeta.proxy-pass.xyz:80/get.php?username=saidmadrid25&password=mgnrbyd9bk&type=m3u_plus&output=mpegts"
+    },
+    {
+      "type": "m3u",
+      "id": "77c3c03f-9ce3-4858-b56c-db79ae92d27a",
+      "name": "cloudf",
+      "enabled": true,
+      "url": "http://Iota.cloudf-nexon.xyz:80/get.php?username=saidmadrid25&password=mgnrbyd9bk&type=m3u_plus&output=mpegts"
+    },
+    {
+      "type": "m3u",
+      "id": "a458afa4-39fc-419a-a875-e05109826be0",
+      "name": "iota",
+      "enabled": true,
+      "url": "http://iota.proxy-pass.xyz:80/get.php?username=ILYASBARCE&password=6e76qltpok&type=m3u_plus&output=mpegts"
+    },
+    {
+      "type": "stalker",
+      "id": "0e958c8f-a7da-45b2-9f9b-6c76871ff0a7",
+      "name": "cr73ott",
+      "enabled": true,
+      "portalUrl": "http://cr73ott.xyz:80/c/",
+      "macAddress": "00:1A:79:B6:48:FC"
+    },
+    {
+      "type": "stalker",
+      "id": "b0bfb05d-3d1d-47bf-9934-e959657a3997",
+      "name": "mdmfista",
+      "enabled": true,
+      "portalUrl": "http://me.mdmfista.com:80/c/",
+      "macAddress": "00:1B:79:45:32:EF"
+    },
+    {
+      "type": "stalker",
+      "id": "e4ee80b8-e2be-42f0-a4c7-1ea531367435",
+      "name": "line.tivi",
+      "enabled": true,
+      "portalUrl": "http://line.tivi-ott.net/c/",
+      "macAddress": "00:1B:79:36:26:AC"
+    },
+    {
+      "type": "stalker",
+      "id": "1711ad88-26e6-47fb-83cd-2fc813a63112",
+      "name": "cano4k",
+      "enabled": true,
+      "portalUrl": "http://cano4k.xyz:8080/c/c/",
+      "macAddress": "00:1A:79:14:6B:A2"
+    },
+    {
+      "type": "stalker",
+      "id": "f3b7418e-7dd7-4fa5-945b-a0cfaf4c9d09",
+      "name": "enomaxtv",
+      "enabled": true,
+      "portalUrl": "http://enomaxtv.xyz:8080/c/",
+      "macAddress": "00:1A:79:08:E8:B5"
+    },
+    {
+      "type": "m3u",
+      "id": "199bfe09-5595-4d10-8d7b-2a00c9d4a69d",
+      "name": "delta.nexon",
+      "enabled": true,
+      "url": "http://delta.proxy-pass.xyz:80/get.php?username=christ2026&password=agfnqnpp5q&type=m3u_plus&output=mpegts"
+    },
+    {
+      "type": "m3u",
+      "id": "5caa4ba2-459b-416a-989b-dbf6dca48c6a",
+      "name": "nexon-tv",
+      "enabled": true,
+      "url": "http://nexon-tv.org:80/get.php?username=wd81xtou9f&password=6qks4g3b8u&type=m3u_plus&output=mpegts"
+    },
+    {
+      "type": "m3u",
+      "id": "1e129764-474d-4b3a-ad63-26f1402d24a8",
+      "name": "nexon-tv.1",
+      "enabled": true,
+      "url": "http://nexon-tv.org:80/get.php?username=wd81xtou9f&password=6qks4g3b8u&type=m3u_plus&output=mpegts"
+    },
+    {
+      "type": "m3u",
+      "id": "1b61a519-cba5-4439-9af1-70289d261040",
+      "name": "nexontv",
+      "enabled": true,
+      "url": "http://nexon-tv.org:80/get.php?username=Ndinga2026&password=eavsufbira&type=m3u_plus&output=mpegts"
+    },
+    {
+      "type": "stalker",
+      "id": "d2205c4f-72c6-4b8d-9cb1-1124b7af94ed",
+      "name": "fluxviptrx",
+      "enabled": true,
+      "portalUrl": "http://fluxviptrx.re:80/c/",
+      "macAddress": "00:1A:79:AB:5F:59"
+    },
+    {
+      "type": "stalker",
+      "id": "1952ffcf-be2e-4193-830f-b0b1fa18800d",
+      "name": "enomaxtv.xyz",
+      "enabled": true,
+      "portalUrl": "http://enomaxtv.xyz:8080/c/",
+      "macAddress": "00:1A:79:4D:04:D3"
+    },
+    {
+      "type": "m3u",
+      "id": "bf0b0285-d477-4ee1-9ad5-85147f4ee0d8",
+      "name": "sanstv",
+      "enabled": true,
+      "url": "http://sanstv.com:80/get.php?username=3evCrvvkFiTuhZE&password=JCOGFVZJDW&output=ts&type=m3u_plus"
+    },
+    {
+      "type": "stalker",
+      "id": "ed06e3cd-6e9c-4a7b-9dd0-746471fd9a84",
+      "name": "viip",
+      "enabled": true,
+      "portalUrl": "http://viip.z1xc.xyz:8080/c/",
+      "macAddress": "00:1A:79:08:4D:EE"
+    },
+    {
+      "type": "xtream",
+      "id": "df064982-3f9f-4ce4-a598-382a2f28c717",
+      "name": "goodiptv",
+      "enabled": true,
+      "host": "http://goodiptv.cc",
+      "username": "hu0311455",
+      "password": "HJQtqcf@@EvF",
+      "output": "ts"
+    },
+    {
+      "type": "m3u",
+      "id": "f57e6593-dac4-4037-8dcb-fcc3abdbb0b0",
+      "name": "golden4k",
+      "enabled": true,
+      "url": "http://golden4k.com:80/get.php?username=12737066C7F4&password=AFC323181A0F&type=m3u_plus&output=m3u8"
+    },
+    {
+      "type": "m3u",
+      "id": "7e309434-741b-44b5-9b89-f6c5c2cab2fa",
+      "name": "golden4k (2)",
+      "enabled": true,
+      "url": "http://golden4k.com:80/get.php?username=SMXNUK3E4BYPU4X&password=Tfidxfx4ZE&type=m3u_plus&output=m3u8"
+    },
+    {
+      "type": "m3u",
+      "id": "84af3a3a-aaf1-4731-808f-8ff2c2efdb1d",
+      "name": "superjs31",
+      "enabled": true,
+      "url": "http://superjs31.xyz:80/get.php?username=XCM4L4C&password=J98PVS1&type=m3u_plus&output=m3u8"
+    },
+    {
+      "type": "m3u",
+      "id": "3b55bf2d-de41-4773-acb6-a83b6b9cca5c",
+      "name": "abidtech",
+      "enabled": true,
+      "url": "http://abidtech.org/get.php?username=U20YXGB&password=JX9K637&type=m3u_plus&output=m3u8"
+    },
+    {
+      "type": "m3u",
+      "id": "1a1f8e27-bcbc-4d02-a2ed-2fdcf4477477",
+      "name": "hibgoldtv78",
+      "enabled": true,
+      "url": "http://hibgoldtv78.xyz/get.php?username=1PY7JWYD8KFN6S7&password=ZKp5IpMxvh&type=m3u_plus"
+    },
+    {
+      "type": "m3u",
+      "id": "d3185e38-470f-4058-8658-133e0a89fe26",
+      "name": "maevabox",
+      "enabled": true,
+      "url": "http://maevabox.org:80/get.php?username=HADJI23106&password=V5BGE7T&type=m3u_plus"
+    },
+    {
+      "type": "stalker",
+      "id": "3a42a6a1-f980-4d69-9575-2b048f76a161",
+      "name": "iptv",
+      "enabled": true,
+      "portalUrl": "http://iptv.com.123tv.to:8080/c/",
+      "macAddress": "00:1A:79:CA:1F:25"
+    },
+    {
+      "type": "stalker",
+      "id": "23e4f1f7-ad00-4045-9987-6fc0eede4a40",
+      "name": "mardintv0",
+      "enabled": true,
+      "portalUrl": "http://mardintv0.com:8080/c/",
+      "macAddress": "00:1A:79:07:BB:04"
+    },
+    {
+      "type": "m3u",
+      "id": "427a03d8-61cb-47b7-91da-2d86fcf27b1b",
+      "name": "best-8k.org:80",
+      "enabled": true,
+      "url": "http://best-8k.org:80/get.php?username=abbas.hussain&password=2z2n4fksqg&type=m3u_plus&output=ts"
+    },
+    {
+      "type": "m3u",
+      "id": "6b5c53d7-1be1-4393-ac4b-fefa3302d852",
+      "name": "flashvpn.vip:8080",
+      "enabled": true,
+      "url": "http://flashvpn.vip:8080/get.php?username=01009806369&password=01029015965&type=m3u_plus&output=ts"
+    },
+    {
+      "type": "m3u",
+      "id": "cb331b61-fb01-458c-99cd-2af54f79c38f",
+      "name": "31.43.191.125:8080",
+      "enabled": true,
+      "url": "http://31.43.191.125:8080/get.php?username=vip9551778512123&password=11aabac9e0a4&type=m3u_plus&output=ts"
+    },
+    {
+      "type": "m3u",
+      "id": "e0886dd1-12d1-4182-8d24-43c80be5eb66",
+      "name": "31.43.191.125:8080 (2)",
+      "enabled": true,
+      "url": "http://31.43.191.125:8080/get.php?username=vip9781785523997&password=cf645f65dca1&type=m3u_plus&output=ts"
+    },
+    {
+      "type": "m3u",
+      "id": "1d798e60-a076-4d54-85a6-d14ba5ad1b46",
+      "name": "legendott",
+      "enabled": true,
+      "url": "http://legendott.com:8080/get.php?username=17380068421664&password=30927210962361&type=m3u"
+    }
+  ],
+  "targets": {}
 }
