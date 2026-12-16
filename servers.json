@@ -404,6 +404,13 @@
         "name": "31.43.191.125:8080 (2)",
         "enabled": true,
         "url": "http://31.43.191.125:8080/get.php?username=vip9781785523997&password=cf645f65dca1&type=m3u_plus&output=ts"
+      },
+      {
+        "type": "m3u",
+        "id": "cb331b61-fb01-458c-99cd-2af54f79c38f",
+        "name": "legendott",
+        "enabled": true,
+        "url": "http://legendott.com:8080/get.php?username=17380068421664&password=30927210962361&type=m3u"
       }
     ]
   }
