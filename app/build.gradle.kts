@@ -28,8 +28,8 @@ android {
         // assez bas pour conserver le comportement historique (permissions,
         // cleartext IPTV) sur la box, la TV et la tablette.
         targetSdk = 24
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.2"
     }
 
     signingConfigs {

@@ -2,8 +2,8 @@
     "versionCode":  2,
     "versionName":  "0.2",
     "apkUrl":  "https://github.com/MABROUR02/SirNiya_TV/releases/latest/download/SirNiya_TV.apk",
-    "sizeBytes":  27292130,
-    "sha256":  "1a2886274513a9bbf4360a506a0f7ab05c91335d6aabb319eebe3092e65247d6",
-    "changelog":  "Version de test : vérification de la mise à jour automatique par-dessus la v0.1, sans désinstallation.",
+    "sizeBytes":  27292125,
+    "sha256":  "e23d2d631b4374697fcb912ebcbe477d79e44b700f033fac19ce283ec04a69e1",
+    "changelog":  "Version 0.2 : APK optimisé (R8, 27 Mo), signature protégée par keystore dédié (mise à jour sans désinstallation), mise à jour de l'application et de la liste des serveurs en ligne.",
     "mandatory":  false
 }
