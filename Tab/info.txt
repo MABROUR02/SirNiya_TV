@@ -1,0 +1,7 @@
+SirNiya_TV v0.6.22 (versionCode 41)
+Appareil : Tab
+Fichier : SirNiya_TV_Tab.apk
+Taille : 49904394 octets
+SHA-256 : 82ebdd728be87ca8bc5a796c1cf07e2197eaa55e79f4e6c3f8bf34413a6f35b9
+Nouveaute : messages d'erreur plus clairs (page web au lieu de la playlist, codes HTTP 401/403/404/502/504)
+Mise a jour : https://raw.githubusercontent.com/MABROUR02/SirNiya_TV/main/version.json

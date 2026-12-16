@@ -1,0 +1,25 @@
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.jks
+*.keystore
+github_token.txt
+github_repo.txt
+/tv_shots/
+/tv_list_pkg.txt
+/_test.txt
+
+# APK par appareil conservees dans le depot
+!/TV/*.apk
+!/Box/*.apk
+!/Tab/*.apk
