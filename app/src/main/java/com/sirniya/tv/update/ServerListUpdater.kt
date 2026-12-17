@@ -35,12 +35,12 @@ class ServerListUpdater(
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
     private val listSerializer = ListSerializer(ServerProfile.serializer())
 
-    /** Vérifie le code OTA à 4 chiffres (valide pour la journée UTC courante). */
+    /** Vérifie le code OTA à 4 chiffres (change toutes les 5 minutes). */
     fun isCodeValid(code: String): Boolean {
         val clean = code.trim()
         if (!clean.matches(Regex("\\d{4}"))) return false
-        val now = System.currentTimeMillis() / DAY_MS
-        return clean == otpForDay(now) || clean == otpForDay(now - 1)
+        val now = System.currentTimeMillis() / SLOT_MS
+        return clean == otpForSlot(now) || clean == otpForSlot(now - 1)
     }
 
     /** Ajoute les serveurs publiés en ligne ; renvoie le nombre ajouté. */
@@ -118,17 +118,17 @@ class ServerListUpdater(
         const val SERVERS_ENC_URL =
             "https://raw.githubusercontent.com/MABROUR02/SirNiya_TV/main/servers.enc"
 
-        private const val DAY_MS = 24L * 60L * 60L * 1000L
+        private const val SLOT_MS = 5L * 60L * 1000L
         // Secret partagé (app + outil Windows) pour code OTA 4 chiffres.
         private val OTP_SECRET = "SirNiya_TV_OTA_2026_SECRET".toByteArray(StandardCharsets.UTF_8)
         // Clé AES-GCM pour chiffrer/déchiffrer servers.enc (16 octets).
         private val FILE_KEY = "SirNiyaTV-OTA-24".toByteArray(StandardCharsets.UTF_8) // 16 bytes
 
-        /** Génère le code OTA 4 chiffres pour un jour (index = epochDay). */
-        fun otpForDay(day: Long): String {
+        /** Génère le code OTA 4 chiffres pour un créneau de 5 minutes. */
+        fun otpForSlot(slot: Long): String {
             val mac = Mac.getInstance("HmacSHA256")
             mac.init(SecretKeySpec(OTP_SECRET, "HmacSHA256"))
-            val bytes = mac.doFinal(day.toString().toByteArray(StandardCharsets.UTF_8))
+            val bytes = mac.doFinal(slot.toString().toByteArray(StandardCharsets.UTF_8))
             val value = ((bytes[0].toInt() and 0x7f) shl 24) or
                 ((bytes[1].toInt() and 0xff) shl 16) or
                 ((bytes[2].toInt() and 0xff) shl 8) or

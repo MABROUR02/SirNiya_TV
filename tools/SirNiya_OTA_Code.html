@@ -17,21 +17,22 @@ button{background:#00e676;color:#000;border:0;padding:12px 18px;border-radius:10
 <body>
 <div class="card">
   <h1>SirNiya_TV</h1>
-  <p>Code OTA (valide aujourd'hui) pour autoriser la mise à jour des serveurs sur la box.</p>
+  <p>Code OTA (change toutes les 5 minutes) pour autoriser la mise à jour des serveurs sur la box.</p>
   <div class="code" id="code">----</div>
   <p><small id="date"></small></p>
-  <button onclick="generate()">Générer le code</button>
+  <button onclick="generate()">Générer un nouveau code</button>
 </div>
 <script>
 async function generate(){
-  const day = Math.floor(Date.now() / 86400000);
+  const slot = Math.floor(Date.now() / 300000);
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey('raw', enc.encode('SirNiya_TV_OTA_2026_SECRET'), {name:'HMAC', hash:'SHA-256'}, false, ['sign']);
-  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(String(day))));
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(String(slot))));
   const value = ((sig[0] & 0x7f) << 24) | ((sig[1] & 0xff) << 16) | ((sig[2] & 0xff) << 8) | (sig[3] & 0xff);
   const code = (((value % 10000) + 10000) % 10000).toString().padStart(4,'0');
   document.getElementById('code').textContent = code;
-  document.getElementById('date').textContent = 'Date UTC: ' + new Date().toISOString().slice(0,10) + ' | Jour: ' + day;
+  const d = new Date();
+  document.getElementById('date').textContent = 'UTC: ' + d.toISOString().slice(0,16).replace('T',' ') + ' | valide 5 min';
 }
 generate();
 </script>
