@@ -47,13 +47,18 @@ class ServerListUpdater(
     suspend fun update(code: String): Result<Int> = runCatching {
         require(isCodeValid(code)) { "Code OTA invalide." }
         val body = fetchPayload()
-        val root = json.parseToJsonElement(body).jsonObject
+        val element = json.parseToJsonElement(body)
 
         val entries = mutableListOf<ServerProfile>()
-        root["all"]?.let { entries += json.decodeFromJsonElement(listSerializer, it) }
-        val ids = deviceIdentifiers()
-        root["targets"]?.jsonObject?.forEach { (key, value) ->
-            if (key in ids) entries += json.decodeFromJsonElement(listSerializer, value)
+        if (element is kotlinx.serialization.json.JsonArray) {
+            entries += json.decodeFromJsonElement(listSerializer, element)
+        } else {
+            val root = element.jsonObject
+            root["all"]?.let { entries += json.decodeFromJsonElement(listSerializer, it) }
+            val ids = deviceIdentifiers()
+            root["targets"]?.jsonObject?.forEach { (key, value) ->
+                if (key in ids) entries += json.decodeFromJsonElement(listSerializer, value)
+            }
         }
 
         var added = 0
