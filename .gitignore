@@ -24,3 +24,5 @@ github_repo.txt
 !/TV/*.apk
 !/Box/*.apk
 !/Tab/*.apk
+
+servers.private.json

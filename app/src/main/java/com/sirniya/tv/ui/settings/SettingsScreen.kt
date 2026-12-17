@@ -15,10 +15,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -75,6 +78,8 @@ fun SettingsScreen(
     var listBusy by remember { mutableStateOf(false) }
     var listStatus by remember { mutableStateOf<String?>(null) }
     var listOk by remember { mutableStateOf(false) }
+    var showOtpDialog by remember { mutableStateOf(false) }
+    var otpCode by remember { mutableStateOf("") }
 
     Column(
         Modifier
@@ -162,22 +167,9 @@ fun SettingsScreen(
             PillButton(
                 label = t("Mettre à jour liste Serveur"),
                 onClick = {
-                    if (listBusy) return@PillButton
-                    listBusy = true
-                    listStatus = null
-                    scope.launch {
-                        val container = (context.applicationContext as SirNiyaApp).container
-                        container.serverList.update().fold(
-                            onSuccess = { added ->
-                                listOk = true
-                                listStatus = tf("%d serveur(s) ajouté(s) depuis la liste en ligne.", added)
-                            },
-                            onFailure = {
-                                listOk = false
-                                listStatus = tf("Échec de la mise à jour de la liste : %s", it.message ?: it.javaClass.simpleName)
-                            },
-                        )
-                        listBusy = false
+                    if (!listBusy) {
+                        otpCode = ""
+                        showOtpDialog = true
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
@@ -194,6 +186,53 @@ fun SettingsScreen(
             Spacer(Modifier.height(8.dp))
             Text(it, color = TextSoft, fontSize = 11.sp)
         }
+    }
+
+    if (showOtpDialog) {
+        AlertDialog(
+            onDismissRequest = { if (!listBusy) showOtpDialog = false },
+            title = { Text(t("Code OTA")) },
+            text = {
+                Column {
+                    Text(t("Entrez le code à 4 chiffres pour autoriser la mise à jour des serveurs."))
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedTextField(
+                        value = otpCode,
+                        onValueChange = { v -> otpCode = v.filter { it.isDigit() }.take(4) },
+                        singleLine = true,
+                        label = { Text(t("Code (4 chiffres)")) },
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = !listBusy && otpCode.length == 4,
+                    onClick = {
+                        val code = otpCode
+                        showOtpDialog = false
+                        listBusy = true
+                        listStatus = null
+                        scope.launch {
+                            val container = (context.applicationContext as SirNiyaApp).container
+                            container.serverList.update(code).fold(
+                                onSuccess = { added ->
+                                    listOk = true
+                                    listStatus = tf("%d serveur(s) ajouté(s) depuis la liste en ligne.", added)
+                                },
+                                onFailure = {
+                                    listOk = false
+                                    listStatus = tf("Échec de la mise à jour de la liste : %s", it.message ?: it.javaClass.simpleName)
+                                },
+                            )
+                            listBusy = false
+                        }
+                    },
+                ) { Text(t("Valider")) }
+            },
+            dismissButton = {
+                TextButton(onClick = { if (!listBusy) showOtpDialog = false }) { Text(t("Annuler")) }
+            },
+        )
     }
 }
 

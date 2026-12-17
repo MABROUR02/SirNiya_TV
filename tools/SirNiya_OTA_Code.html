@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SirNiya_TV - Code OTA</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f1115;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
+.card{background:#1a1f29;padding:28px;border-radius:16px;max-width:420px;width:92%;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center}
+h1{margin:0 0 8px;font-size:24px;color:#00e676}
+p{color:#c7ced8}
+.code{font-size:56px;font-weight:800;letter-spacing:10px;margin:20px 0;color:#fff}
+small{color:#9aa5b3}
+button{background:#00e676;color:#000;border:0;padding:12px 18px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>SirNiya_TV</h1>
+  <p>Code OTA (valide aujourd'hui) pour autoriser la mise à jour des serveurs sur la box.</p>
+  <div class="code" id="code">----</div>
+  <p><small id="date"></small></p>
+  <button onclick="generate()">Générer le code</button>
+</div>
+<script>
+async function generate(){
+  const day = Math.floor(Date.now() / 86400000);
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode('SirNiya_TV_OTA_2026_SECRET'), {name:'HMAC', hash:'SHA-256'}, false, ['sign']);
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(String(day))));
+  const value = ((sig[0] & 0x7f) << 24) | ((sig[1] & 0xff) << 16) | ((sig[2] & 0xff) << 8) | (sig[3] & 0xff);
+  const code = (((value % 10000) + 10000) % 10000).toString().padStart(4,'0');
+  document.getElementById('code').textContent = code;
+  document.getElementById('date').textContent = 'Date UTC: ' + new Date().toISOString().slice(0,10) + ' | Jour: ' + day;
+}
+generate();
+</script>
+</body>
+</html>

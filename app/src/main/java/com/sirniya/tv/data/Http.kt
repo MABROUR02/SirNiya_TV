@@ -35,6 +35,9 @@ suspend fun <T> OkHttpClient.fetch(
 suspend fun OkHttpClient.getString(url: String, headers: Map<String, String> = emptyMap()): String =
     fetch(url, headers) { it.body?.string() ?: throw IOException("Réponse vide") }
 
+suspend fun OkHttpClient.getBytes(url: String, headers: Map<String, String> = emptyMap()): ByteArray =
+    fetch(url, headers) { it.body?.bytes() ?: throw IOException("Réponse vide") }
+
 /** Comme runCatching, mais laisse passer l'annulation des coroutines. */
 inline fun <T> safeCall(block: () -> T): Result<T> = try {
     Result.success(block())
