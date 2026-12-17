@@ -1,9 +1,9 @@
 {
-    "versionCode":  4,
-    "versionName":  "0.4",
+    "versionCode":  5,
+    "versionName":  "0.5",
     "apkUrl":  "https://github.com/MABROUR02/SirNiya_TV/releases/latest/download/SirNiya_TV.apk",
-    "sizeBytes":  34583225,
-    "sha256":  "4654023f2558f8ef45050ca3b5b3dd9dd62538bb1bf4c40fc7708668bf9d665b",
-    "changelog":  "Version 0.4 : thèmes (Signature/Cinema Night/Stadium Neon), réglages compacts, Sports en direct en grille 2x2, favori TV au D-pad, nouveau splash et icône, corrections navigation/traductions.",
+    "sizeBytes":  34583234,
+    "sha256":  "b2f095ed1941ca599c032037fb3fd732266d2c2ef0b7662588d434102f45ff41",
+    "changelog":  "Version 0.5 : OTA serveurs sécurisé (liste chiffrée) + code OTA 4 chiffres pour autoriser la mise à jour des serveurs.",
     "mandatory":  false
 }
