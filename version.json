@@ -3,7 +3,7 @@
     "versionName":  "0.5",
     "apkUrl":  "https://github.com/MABROUR02/SirNiya_TV/releases/latest/download/SirNiya_TV.apk",
     "sizeBytes":  34583226,
-    "sha256":  "4f59686a2d59bc2b9988b3f36ccaea4eee40088bd3da5a08ab29ca6ace7d1d3b",
+    "sha256":  "891c8e30a90fa533fba6e9ffa78ebd945fc254c337daf1d21bfb873ba9f33584",
     "changelog":  "Version 0.5 : OTA serveurs sécurisé (liste chiffrée) + code OTA 4 chiffres pour autoriser la mise à jour des serveurs.",
     "mandatory":  false
 }
