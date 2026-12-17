@@ -16,7 +16,7 @@ import okhttp3.OkHttpClient
 import java.nio.charset.StandardCharsets
 import javax.crypto.Cipher
 import javax.crypto.Mac
-import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
 /**
@@ -87,11 +87,16 @@ class ServerListUpdater(
 
     private fun decrypt(bytes: ByteArray): String {
         val raw = if (bytes.size > 2 && bytes[0] == '{'.code.toByte()) bytes else Base64.decode(bytes, Base64.DEFAULT)
-        require(raw.size > 12) { "Payload serveur invalide." }
-        val iv = raw.copyOfRange(0, 12)
-        val cipherText = raw.copyOfRange(12, raw.size)
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(FILE_KEY, "AES"), GCMParameterSpec(128, iv))
+        require(raw.size > 48) { "Payload serveur invalide." }
+        val iv = raw.copyOfRange(0, 16)
+        val mac = raw.copyOfRange(raw.size - 32, raw.size)
+        val cipherText = raw.copyOfRange(16, raw.size - 32)
+        val h = Mac.getInstance("HmacSHA256")
+        h.init(SecretKeySpec(MAC_KEY, "HmacSHA256"))
+        val expected = h.doFinal(raw.copyOfRange(0, raw.size - 32))
+        require(expected.contentEquals(mac)) { "Signature invalide." }
+        val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
+        cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(FILE_KEY, "AES"), javax.crypto.spec.IvParameterSpec(iv))
         return String(cipher.doFinal(cipherText), StandardCharsets.UTF_8)
     }
 
@@ -121,8 +126,9 @@ class ServerListUpdater(
         private const val SLOT_MS = 5L * 60L * 1000L
         // Secret partagé (app + outil Windows) pour code OTA 4 chiffres.
         private val OTP_SECRET = "SirNiya_TV_OTA_2026_SECRET".toByteArray(StandardCharsets.UTF_8)
-        // Clé AES-GCM pour chiffrer/déchiffrer servers.enc (16 octets).
+        // Clés pour chiffrer/déchiffrer servers.enc.
         private val FILE_KEY = "SirNiyaTV-OTA-24".toByteArray(StandardCharsets.UTF_8) // 16 bytes
+        private val MAC_KEY = "SirNiyaTV-OTA-HMAC-2026!!".toByteArray(StandardCharsets.UTF_8)
 
         /** Génère le code OTA 4 chiffres pour un créneau de 5 minutes. */
         fun otpForSlot(slot: Long): String {
